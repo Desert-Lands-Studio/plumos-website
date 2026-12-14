@@ -17,7 +17,7 @@ Goal of version 0.1: the console `server` profile on x86_64.
 | ppm | Implemented in QEMU | installing and updating signed packages |
 | Store | Experimental | internal development, not public |
 | Pireon | Experimental | surfaces and a compositor exist, no synchronisation with the graphics card |
-| Desktop | Experimental | install, login, terminal, files, browser in QEMU; the ISO of this profile does not boot yet |
+| Desktop | Experimental | install, login, terminal, files, browser in QEMU; the ISO of this profile boots to the desktop (compositor, window manager, dock; checked 2026-12-14) |
 | Security | Partly implemented | signatures, rights, sandbox, rollback protection; no disk encryption, IOMMU or audit |
 
 Statuses: "Implemented" works, "Partly implemented" works only in some places, "Experimental" works but may change

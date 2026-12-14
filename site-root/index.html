@@ -85,6 +85,9 @@ h1{margin:0;max-width:16em;font-size:clamp(28px,4.4vw,40px);line-height:1.15;let
 .sec{display:flex;flex-direction:column;align-items:center;gap:var(--s6);text-align:center}
 .sec-head{display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
 .sec h2{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.shot{margin:0;width:100%;max-width:880px;display:flex;flex-direction:column;gap:var(--s3)}
+.shot img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+.shot figcaption{font-size:12px;color:var(--dim)}
 .sec-head p{margin:0;color:var(--mut);max-width:40em}
 .tiles{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s3);text-align:left}
 .tile{background:var(--panel);border-radius:6px;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
@@ -187,6 +190,10 @@ Welcome to PlumOS
 </div>
 </section>
 
+<section class="sec" aria-labelledby="h-shot">
+<div class="sec-head"><div class="eyebrow"><span lang="ru">Как это выглядит</span><span lang="en">What it looks like</span></div><h2 id="h-shot"><span lang="ru">Рабочий стол PlumOS</span><span lang="en">The PlumOS desktop</span></h2><p><span lang="ru">Настоящий снимок экрана: образ профиля Desktop, загруженный в QEMU. Это экспериментальная часть системы.</span><span lang="en">A real screenshot: the Desktop profile image booted in QEMU. This part of the system is experimental.</span></p></div>
+<figure class="shot"><img src="img/desktop-qemu.png" width="1280" height="800" alt="PlumOS desktop: top bar, workspaces 1 to 5, wallpaper with a prism and a dock" loading="lazy"><figcaption><span lang="ru">QEMU, образ plumos-x86_64-pc-desktop, 14.12.2026. Панель сверху, пять рабочих столов, док снизу.</span><span lang="en">QEMU, image plumos-x86_64-pc-desktop, 2026-12-14. Top bar, five workspaces, dock at the bottom.</span></figcaption></figure>
+</section>
 <section class="sec" aria-labelledby="h-phil">
 <div class="sec-head"><div class="eyebrow"><span lang="ru">Философия</span><span lang="en">Philosophy</span></div><h2 id="h-phil"><span lang="ru">На чём стоит PlumOS</span><span lang="en">What PlumOS stands on</span></h2><p><span lang="ru">Это принципы проекта. Что из них уже работает, написано в состоянии проекта.</span><span lang="en">These are the project principles. What already works is written in the project status.</span></p></div>
 <div class="tiles">
@@ -243,7 +250,7 @@ Welcome to PlumOS
 <section class="sec" aria-labelledby="h-status">
 <div class="sec-head"><div class="eyebrow"><span lang="ru">Состояние на 14 декабря 2026</span><span lang="en">Status as of 14 December 2026</span></div><h2 id="h-status"><span lang="ru">К первой версии система пока не готова</span><span lang="en">The system is not ready for a first version yet</span></h2><p><span lang="ru">Цель 0.1: консольный профиль server на x86_64.</span><span lang="en">Goal for 0.1: the console server profile on x86_64.</span></p></div>
 <div class="two">
-<div class="card"><h3><span lang="ru">Проверено в QEMU</span><span lang="en">Verified in QEMU</span></h3><div class="chips"><span class="chip ok"><span lang="ru">загрузка и вход</span><span lang="en">boot and login</span></span><span class="chip ok"><span lang="ru">обрыв питания</span><span lang="en">power loss</span></span><span class="chip ok"><span lang="ru">установка с ISO</span><span lang="en">install from ISO</span></span><span class="chip ok"><span lang="ru">обновление A/B</span><span lang="en">A/B update</span></span><span class="chip ok">Recovery</span><span class="chip ok"><span lang="ru">права пользователей</span><span lang="en">user permissions</span></span><span class="chip ok"><span lang="ru">сеть и ppm</span><span lang="en">network and ppm</span></span><span class="chip no"><span lang="ru">рабочий стол: образ не загружается</span><span lang="en">desktop: image does not boot yet</span></span></div></div>
+<div class="card"><h3><span lang="ru">Проверено в QEMU</span><span lang="en">Verified in QEMU</span></h3><div class="chips"><span class="chip ok"><span lang="ru">загрузка и вход</span><span lang="en">boot and login</span></span><span class="chip ok"><span lang="ru">обрыв питания</span><span lang="en">power loss</span></span><span class="chip ok"><span lang="ru">установка с ISO</span><span lang="en">install from ISO</span></span><span class="chip ok"><span lang="ru">обновление A/B</span><span lang="en">A/B update</span></span><span class="chip ok">Recovery</span><span class="chip ok"><span lang="ru">права пользователей</span><span lang="en">user permissions</span></span><span class="chip ok"><span lang="ru">сеть и ppm</span><span lang="en">network and ppm</span></span><span class="chip ok"><span lang="ru">загрузка Desktop-образа до рабочего стола</span><span lang="en">Desktop image boots to the desktop</span></span></div></div>
 <div class="card"><h3><span lang="ru">Запланировано и не сделано</span><span lang="en">Planned and not done</span></h3><div class="chips"><span class="chip no"><span lang="ru">физическое оборудование</span><span lang="en">physical hardware</span></span><span class="chip no"><span lang="ru">длительное тестирование</span><span lang="en">long-run testing</span></span><span class="chip no"><span lang="ru">выпускная подпись</span><span lang="en">release signing</span></span><span class="chip no"><span lang="ru">шифрование диска</span><span lang="en">disk encryption</span></span><span class="chip no"><span lang="ru">полный набор команд</span><span lang="en">full command set</span></span></div></div>
 </div>
 </section>
