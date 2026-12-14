@@ -24,8 +24,11 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:va
 .bear{width:14px;height:16px}
 .logo b{font-weight:600;font-size:15px}
 .caps{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;background:var(--panel);border-radius:999px;padding:2px}
-.caps a,.caps span{padding:0 var(--s3);min-height:28px;display:flex;align-items:center;border-radius:999px;color:var(--mut);font-size:13px}
-.caps a:hover{background:#2E2E2E}
+.caps a,.caps button{padding:0 var(--s3);min-height:28px;display:flex;align-items:center;border-radius:999px;color:var(--mut);font-size:13px}
+.caps a:hover,.caps button:hover{background:#2E2E2E}
+.caps button{font:inherit;font-size:13px;border:0;background:none;cursor:pointer}
+.caps button.on{background:var(--plum);color:#fff;font-weight:500}
+html[lang=ru] span[lang=en],html[lang=en] span[lang=ru]{display:none}
 .caps .on{background:var(--plum);color:#fff;font-weight:500}
 header>.caps:last-child{justify-self:end}
 .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--plum-t);font-weight:600}
@@ -57,7 +60,7 @@ h1{margin:0;max-width:16em;font-size:clamp(28px,4.4vw,40px);line-height:1.15;let
 .sec-head p{margin:0;color:var(--mut);max-width:40em}
 .tiles{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s3);text-align:left}
 .tile{background:var(--panel);border-radius:6px;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
-.tile span{font-family:"JetBrains Mono",monospace;color:var(--plum-t);font-size:12px}
+.tile>span{font-family:"JetBrains Mono",monospace;color:var(--plum-t);font-size:12px}
 .tile b{font-size:16px;font-weight:600}
 .tile div{color:var(--mut);font-size:14px}
 .two{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s3);text-align:left}
@@ -76,21 +79,21 @@ footer{color:#A8A8A8;font-size:12px;border-top:1px solid var(--line);padding-top
 <header>
 <a class="logo" href="./"><i><svg class="bear" viewBox="0 0 190 218" aria-hidden="true"><path d="M153.501 54C173.659 54 190.001 70.3416 190.001 90.5C190.001 102.45 184.258 113.058 175.382 119.716C176.442 124.979 177 130.424 177 136C177 181.287 140.287 218 95 218C49.7127 218 13 181.287 13 136C13 130.424 13.5568 124.979 14.6172 119.716C5.74188 113.058 0 102.449 0 90.5C0 70.3416 16.3416 54 36.5 54C45.1834 54 53.157 57.0343 59.4229 62.0977C70.184 56.9077 82.2526 54 95 54C107.747 54 119.815 56.9088 130.576 62.0986C136.842 57.0344 144.817 54 153.501 54Z" fill="currentColor"/><path d="M95.8639 43.8801C95.4008 43.8281 95.0583 43.4413 95.0371 42.9757C94.0198 20.6706 114.367 2.32968 137.816 0.0825882C138.35 0.0314577 138.826 0.426907 138.873 0.960813C141.161 26.6301 112.057 45.6984 95.8639 43.8801Z" fill="currentColor"/></svg></i><b>PlumOS</b></a>
 <nav class="caps" aria-label="Основная">
-<a href="ru/status.html">Состояние</a>
+<a href="ru/status.html"><span lang="ru">Состояние</span><span lang="en">Status</span></a>
 <a href="ru/release-notes.html">Release Notes</a>
 <a href="ru/hardware.html">Hardware Notes</a>
 <a href="ru/handbook/">Handbook</a>
-<a href="ru/security.html">Безопасность</a>
+<a href="ru/security.html"><span lang="ru">Безопасность</span><span lang="en">Security</span></a>
 </nav>
-<div class="caps" role="group" aria-label="Язык"><span class="on">RU</span><a href="en/">EN</a></div>
+<div class="caps" role="group" aria-label="Language"><button type="button" data-l="ru" class="on">RU</button><button type="button" data-l="en">EN</button></div>
 </header>
 
 <section class="hero">
 <div class="hero-text">
-<div class="eyebrow">Операционная система на Rust</div>
-<h1>Небольшое ядро. Драйверы в отдельных процессах.</h1>
-<p class="lead">PlumOS написана с нуля: собственный ABI, форматы исполняемых файлов и пакетов, менеджер пакетов <code>ppm</code>, магазин и графический стек.</p>
-<div class="hero-act"><a class="btn" href="ru/download.html">Скачать</a><div class="pill"><s></s>Официальных выпусков пока нет · снимок 0.1.0-dev.1</div></div>
+<div class="eyebrow"><span lang="ru">Операционная система на Rust</span><span lang="en">An operating system in Rust</span></div>
+<h1><span lang="ru">Небольшое ядро. Драйверы в отдельных процессах.</span><span lang="en">A small kernel. Drivers in separate processes.</span></h1>
+<p class="lead"><span lang="ru">PlumOS написана с нуля: собственный ABI, форматы исполняемых файлов и пакетов, менеджер пакетов <code>ppm</code>, магазин и графический стек.</span><span lang="en">PlumOS is written from scratch: its own ABI, executable and package formats, the <code>ppm</code> package manager, a store and a graphics stack.</span></p>
+<div class="hero-act"><a class="btn" href="ru/download.html"><span lang="ru">Скачать</span><span lang="en">Download</span></a><div class="pill"><s></s><span lang="ru">Официальных выпусков пока нет · снимок 0.1.0-dev.1</span><span lang="en">No official releases yet · snapshot 0.1.0-dev.1</span></div></div>
 </div>
 <div class="win">
 <div class="win-bar"><span>plumos · server · QEMU x86_64</span><span class="win-ctl" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path class="shape" d="M3 12 12 6.5 21 12 12 17.5Z"/></svg></i><i><svg viewBox="0 0 24 24"><path class="shape" d="M12 3.4 19.5 7.7V16.3L12 20.6 4.5 16.3V7.7Z"/></svg></i><i><svg viewBox="0 0 24 24"><path class="x" d="M6 6 18 18M18 6 6 18"/></svg></i></span></div>
@@ -107,30 +110,60 @@ footer{color:#A8A8A8;font-size:12px;border-top:1px solid var(--line);padding-top
 <span class="g">[netmgrd] user stack: dhcp ok ip=10.0.2.15</span>
 Welcome to PlumOS
 <span class="a">root@plum-machine</span>:/home# <span class="cur"></span></pre>
-<p class="win-note">Вывод ядра при загрузке образа server в QEMU, сокращён.</p>
+<p class="win-note"><span lang="ru">Вывод ядра при загрузке образа server в QEMU, сокращён.</span><span lang="en">Kernel output while booting the server image in QEMU, shortened.</span></p>
 </div>
 </section>
 
 <section class="sec" aria-labelledby="h-how">
-<div class="sec-head"><div class="eyebrow">Как устроена</div><h2 id="h-how">Четыре решения, на которых всё держится</h2></div>
+<div class="sec-head"><div class="eyebrow"><span lang="ru">Как устроена</span><span lang="en">How it works</span></div><h2 id="h-how"><span lang="ru">Четыре решения, на которых всё держится</span><span lang="en">Four decisions everything rests on</span></h2></div>
 <div class="tiles">
-<div class="tile"><span>01</span><b>Гибридное ядро</b><div>Малое ядро. Всё, что можно, вынесено в службы и драйверы вне ядра.</div></div>
-<div class="tile"><span>02</span><b>Драйверы-процессы</b><div>Драйверы работают в отдельных процессах. Сбой драйвера не должен приводить к отказу всей системы. Доступ к ресурсам контролируется правами.</div></div>
-<div class="tile"><span>03</span><b>Свой ABI</b><div>Собственный ABI с 259 системными вызовами. Спецификация описывает интерфейсы PlumOS и числа, заимствованные у FreeBSD и Linux.</div></div>
-<div class="tile"><span>04</span><b>Проверка подписей</b><div>Ядро определяет уровень доверия по подписи. Неподписанный код запускается только в песочнице. Пакеты ставит <code>ppm</code>.</div></div>
+<div class="tile"><span>01</span><b><span lang="ru">Гибридное ядро</span><span lang="en">Hybrid kernel</span></b><div><span lang="ru">Малое ядро. Всё, что можно, вынесено в службы и драйверы вне ядра.</span><span lang="en">A small kernel. Everything that can be moved out is in services and drivers outside the kernel.</span></div></div>
+<div class="tile"><span>02</span><b><span lang="ru">Драйверы-процессы</span><span lang="en">Drivers as processes</span></b><div><span lang="ru">Драйверы работают в отдельных процессах. Сбой драйвера не должен приводить к отказу всей системы. Доступ к ресурсам контролируется правами.</span><span lang="en">Drivers run in separate processes. A driver failure should not bring down the whole system. Access to resources is controlled by rights.</span></div></div>
+<div class="tile"><span>03</span><b><span lang="ru">Свой ABI</span><span lang="en">Its own ABI</span></b><div><span lang="ru">Собственный ABI с 259 системными вызовами. Спецификация описывает интерфейсы PlumOS и числа, заимствованные у FreeBSD и Linux.</span><span lang="en">Its own ABI with 259 system calls. The specification describes the PlumOS interfaces and the numbers borrowed from FreeBSD and Linux.</span></div></div>
+<div class="tile"><span>04</span><b><span lang="ru">Проверка подписей</span><span lang="en">Signature checks</span></b><div><span lang="ru">Ядро определяет уровень доверия по подписи. Неподписанный код запускается только в песочнице. Пакеты ставит <code>ppm</code>.</span><span lang="en">The kernel sets the trust level by signature. Unsigned code runs only in a sandbox. Packages are installed with <code>ppm</code>.</span></div></div>
 </div>
 </section>
 
 <section class="sec" aria-labelledby="h-status">
-<div class="sec-head"><div class="eyebrow">Состояние на 14 декабря 2026</div><h2 id="h-status">К первой версии система пока не готова</h2><p>Цель 0.1: консольный профиль server на x86_64.</p></div>
+<div class="sec-head"><div class="eyebrow"><span lang="ru">Состояние на 14 декабря 2026</span><span lang="en">Status as of 14 December 2026</span></div><h2 id="h-status"><span lang="ru">К первой версии система пока не готова</span><span lang="en">The system is not ready for a first version yet</span></h2><p><span lang="ru">Цель 0.1: консольный профиль server на x86_64.</span><span lang="en">Goal for 0.1: the console server profile on x86_64.</span></p></div>
 <div class="two">
-<div class="card"><h3>Проверено в QEMU</h3><div class="chips"><span class="chip ok">загрузка и вход</span><span class="chip ok">обрыв питания</span><span class="chip ok">установка с ISO</span><span class="chip ok">обновление A/B</span><span class="chip ok">Recovery</span><span class="chip ok">права пользователей</span><span class="chip ok">сеть и ppm</span><span class="chip ok">рабочий стол</span></div></div>
-<div class="card"><h3>Запланировано и не сделано</h3><div class="chips"><span class="chip no">физическое оборудование</span><span class="chip no">длительное тестирование</span><span class="chip no">выпускная подпись</span><span class="chip no">шифрование диска</span><span class="chip no">полный набор команд</span></div></div>
+<div class="card"><h3><span lang="ru">Проверено в QEMU</span><span lang="en">Verified in QEMU</span></h3><div class="chips"><span class="chip ok"><span lang="ru">загрузка и вход</span><span lang="en">boot and login</span></span><span class="chip ok"><span lang="ru">обрыв питания</span><span lang="en">power loss</span></span><span class="chip ok"><span lang="ru">установка с ISO</span><span lang="en">install from ISO</span></span><span class="chip ok"><span lang="ru">обновление A/B</span><span lang="en">A/B update</span></span><span class="chip ok">Recovery</span><span class="chip ok"><span lang="ru">права пользователей</span><span lang="en">user permissions</span></span><span class="chip ok"><span lang="ru">сеть и ppm</span><span lang="en">network and ppm</span></span><span class="chip ok"><span lang="ru">рабочий стол</span><span lang="en">desktop</span></span></div></div>
+<div class="card"><h3><span lang="ru">Запланировано и не сделано</span><span lang="en">Planned and not done</span></h3><div class="chips"><span class="chip no"><span lang="ru">физическое оборудование</span><span lang="en">physical hardware</span></span><span class="chip no"><span lang="ru">длительное тестирование</span><span lang="en">long-run testing</span></span><span class="chip no"><span lang="ru">выпускная подпись</span><span lang="en">release signing</span></span><span class="chip no"><span lang="ru">шифрование диска</span><span lang="en">disk encryption</span></span><span class="chip no"><span lang="ru">полный набор команд</span><span lang="en">full command set</span></span></div></div>
 </div>
 </section>
 
-<footer><span>Desert Lands Studio. Документация под CC BY 4.0, код сайта под MIT.</span><span>Исходный код PlumOS пока закрыт.</span></footer>
+<footer><span><span lang="ru">Desert Lands Studio. Документация под CC BY 4.0, код сайта под MIT.</span><span lang="en">Desert Lands Studio. Documentation under CC BY 4.0, site code under MIT.</span></span><span><span lang="ru">Исходный код PlumOS пока закрыт.</span><span lang="en">The PlumOS source code is closed for now.</span></span></footer>
 </main>
+<script>
+(function(){
+  var KEY="plum-lang",L={
+    ru:{title:"PlumOS",desc:"PlumOS: операционная система на Rust.",nav:"Основная",term:"Вывод ядра при загрузке образа server в QEMU"},
+    en:{title:"PlumOS",desc:"PlumOS: an operating system written in Rust.",nav:"Main",term:"Kernel output while booting the server image in QEMU"}
+  };
+  function pick(){
+    var l=null; try{l=localStorage.getItem(KEY);}catch(e){}
+    if(l!=="ru"&&l!=="en"){ l=/^ru\b/i.test(navigator.language||"")?"ru":"en"; }
+    return l;
+  }
+  function apply(l,save){
+    document.documentElement.lang=l;
+    if(save){ try{localStorage.setItem(KEY,l);}catch(e){} }
+    var d=document.querySelector('meta[name=description]'); if(d){d.setAttribute("content",L[l].desc);}
+    var n=document.querySelector("nav.caps"); if(n){n.setAttribute("aria-label",L[l].nav);}
+    var t=document.getElementById("term"); if(t){t.setAttribute("aria-label",L[l].term);}
+    document.querySelectorAll('a[href^="ru/"],a[href^="en/"]').forEach(function(a){
+      a.setAttribute("href",a.getAttribute("href").replace(/^(ru|en)\//,l+"/"));
+    });
+    document.querySelectorAll("button[data-l]").forEach(function(b){
+      var on=b.getAttribute("data-l")===l; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false");
+    });
+  }
+  apply(pick(),false);
+  document.querySelectorAll("button[data-l]").forEach(function(b){
+    b.addEventListener("click",function(){ apply(b.getAttribute("data-l"),true); });
+  });
+})();
+</script>
 <script>
 (function(){
   var pre=document.getElementById("term");
