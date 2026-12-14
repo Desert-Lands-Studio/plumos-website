@@ -30,10 +30,19 @@ not been run on physical hardware. For aarch64 there is a build and early runs o
 
 ## Why another operating system?
 
-The idea is a small kernel with everything else running as separate processes: drivers, the file system, the network.
-A driver failure should stop one process, not the whole system. Rights are granted explicitly and depend on the
-program's signature. How well that has worked out is in the [Project status](status.md), which says plainly what works
-and what does not.
+The aim is a system that is light, collects no telemetry, and takes the best from the systems people already know:
+
+- the stability and tidy look of macOS;
+- the everyday convenience of Windows;
+- the flexibility and range of uses of Linux.
+
+What this rests on: the kernel is hybrid. It is not a pure microkernel, but everything that can be moved out of the
+kernel runs as separate processes: drivers, the file system, the network. A driver failure should stop one process, not
+the whole system. Rights are granted explicitly and depend on the program's signature. Having no telemetry is a rule of
+the project.
+
+These are goals, not a finished result. How close the system has come is in the [Project status](status.md), which says
+what works and what does not.
 
 ## What is it written in?
 
