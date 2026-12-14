@@ -1,7 +1,7 @@
-# website
+# plumos-website
 
 Сайт PlumOS: главная, состояние проекта, Release Notes, безопасность и Handbook, на двух языках.
-Собирается mdBook, публикуется через GitHub Pages: `https://desert-lands-studio.github.io/website/`.
+Собирается mdBook, публикуется через GitHub Pages: `https://desert-lands-studio.github.io/plumos-website/`.
 
 Репозиторий публичный. Исходный код самой PlumOS закрыт, здесь только документация.
 
