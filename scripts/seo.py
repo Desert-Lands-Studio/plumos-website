@@ -49,7 +49,8 @@ for rel, p in pages.items():
         '<meta property="og:title" content="%s">' % html.escape(title, quote=True),
         '<meta property="og:description" content="%s">' % html.escape(desc, quote=True),
         '<meta property="og:url" content="%s">' % url(rel),
-        '<meta name="twitter:card" content="summary">',
+        '<meta property="og:image" content="%sog.png">' % BASE,
+        '<meta name="twitter:card" content="summary_large_image">',
     ]
     block = "\n".join(tags) + "\n"
     urls.append(rel)

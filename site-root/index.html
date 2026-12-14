@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PlumOS</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="PlumOS: операционная система на Rust. An operating system written in Rust.">
 <style>
 @font-face{font-family:Rubik;src:url("ru/fonts/Rubik.ttf") format("truetype");font-weight:300 900;font-display:swap}
@@ -69,7 +70,7 @@ h1{margin:0;max-width:16em;font-size:clamp(28px,4.4vw,40px);line-height:1.15;let
 .chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .chip{border-radius:999px;padding:var(--s1) var(--s3);font-size:12px}
 .ok{background:#1E3A28;color:#8FE0A8}.no{background:#3A2A12;color:#F0C27A}
-footer{color:#A8A8A8;font-size:12px;border-top:1px solid var(--line);padding-top:var(--s4);display:flex;flex-direction:column;align-items:center;gap:var(--s1);text-align:center}
+footer a:hover{color:#F5F5F5}footer a{text-decoration:underline;text-underline-offset:2px}footer{color:#A8A8A8;font-size:12px;border-top:1px solid var(--line);padding-top:var(--s4);display:flex;flex-direction:column;align-items:center;gap:var(--s1);text-align:center}
 @media(max-width:720px){header{grid-template-columns:1fr auto}header>.caps:nth-child(2){grid-column:1/-1;grid-row:2}.logo,header>.caps:last-child{grid-row:1}main{gap:var(--s12)}}
 </style>
 </head>
@@ -80,9 +81,11 @@ footer{color:#A8A8A8;font-size:12px;border-top:1px solid var(--line);padding-top
 <a class="logo" href="./"><i><svg class="bear" viewBox="0 0 190 218" aria-hidden="true"><path d="M153.501 54C173.659 54 190.001 70.3416 190.001 90.5C190.001 102.45 184.258 113.058 175.382 119.716C176.442 124.979 177 130.424 177 136C177 181.287 140.287 218 95 218C49.7127 218 13 181.287 13 136C13 130.424 13.5568 124.979 14.6172 119.716C5.74188 113.058 0 102.449 0 90.5C0 70.3416 16.3416 54 36.5 54C45.1834 54 53.157 57.0343 59.4229 62.0977C70.184 56.9077 82.2526 54 95 54C107.747 54 119.815 56.9088 130.576 62.0986C136.842 57.0344 144.817 54 153.501 54Z" fill="currentColor"/><path d="M95.8639 43.8801C95.4008 43.8281 95.0583 43.4413 95.0371 42.9757C94.0198 20.6706 114.367 2.32968 137.816 0.0825882C138.35 0.0314577 138.826 0.426907 138.873 0.960813C141.161 26.6301 112.057 45.6984 95.8639 43.8801Z" fill="currentColor"/></svg></i><b>PlumOS</b></a>
 <nav class="caps" aria-label="Основная">
 <a href="ru/status.html"><span lang="ru">Состояние</span><span lang="en">Status</span></a>
+<a href="ru/roadmap.html"><span lang="ru">Дорожная карта</span><span lang="en">Roadmap</span></a>
 <a href="ru/release-notes.html">Release Notes</a>
 <a href="ru/hardware.html">Hardware Notes</a>
 <a href="ru/handbook/">Handbook</a>
+<a href="ru/faq.html">FAQ</a>
 <a href="ru/security.html"><span lang="ru">Безопасность</span><span lang="en">Security</span></a>
 </nav>
 <div class="caps" role="group" aria-label="Language"><button type="button" data-l="ru" class="on">RU</button><button type="button" data-l="en">EN</button></div>
@@ -132,7 +135,7 @@ Welcome to PlumOS
 </div>
 </section>
 
-<footer><span><span lang="ru">Desert Lands Studio. Документация под CC BY 4.0, код сайта под MIT.</span><span lang="en">Desert Lands Studio. Documentation under CC BY 4.0, site code under MIT.</span></span><span><span lang="ru">Исходный код PlumOS пока закрыт.</span><span lang="en">The PlumOS source code is closed for now.</span></span></footer>
+<footer><span><span lang="ru">Desert Lands Studio. Документация под CC BY 4.0, код сайта под MIT.</span><span lang="en">Desert Lands Studio. Documentation under CC BY 4.0, site code under MIT.</span></span><span><span lang="ru">Исходный код PlumOS пока закрыт.</span><span lang="en">The PlumOS source code is closed for now.</span></span><span><a href="mailto:desertlandsstudio@gmail.com">desertlandsstudio@gmail.com</a></span></footer>
 </main>
 <script>
 (function(){

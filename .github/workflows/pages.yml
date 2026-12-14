@@ -34,7 +34,9 @@ jobs:
           mdbook build book-ru -d "$PWD/_site/ru"
           mdbook build book-en -d "$PWD/_site/en"
           cp site-root/index.html _site/index.html
-          cp site-root/google*.html _site/
+          cp site-root/google*.html site-root/404.html site-root/og.png site-root/favicon.svg _site/
+          cp site-root/favicon.svg _site/ru/favicon.svg
+          cp site-root/favicon.svg _site/en/favicon.svg
           python3 scripts/seo.py _site
       - name: Check no private paths leaked
         run: |

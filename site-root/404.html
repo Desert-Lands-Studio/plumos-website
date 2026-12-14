@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 · PlumOS</title>
+<link rel="icon" href="/plumos-website/favicon.svg">
+<style>
+@font-face{font-family:Rubik;src:url("/plumos-website/ru/fonts/Rubik.ttf") format("truetype");font-weight:300 900;font-display:swap}
+*{box-sizing:border-box;box-shadow:none}
+body{margin:0;min-height:100vh;background:#0A0A0A;color:#F5F5F5;font:15px/1.5 Rubik,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+main{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:480px}
+.code{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#D58BD5;font-weight:600}
+h1{margin:0;font-size:32px;line-height:1.2;letter-spacing:-.02em;font-weight:600}
+p{margin:0;color:#C8C8C8}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+a{display:inline-flex;align-items:center;min-height:36px;padding:0 24px;border-radius:999px;font-weight:500;font-size:14px;color:#fff;text-decoration:none;background:#660066}
+a.alt{background:#161616;color:#C8C8C8}
+a:hover{background:#7a007a}a.alt:hover{background:#2E2E2E}
+a:focus-visible{outline:2px solid #D58BD5;outline-offset:2px}
+html[lang=ru] span[lang=en],html[lang=en] span[lang=ru]{display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="code">404</div>
+<h1><span lang="ru">Такой страницы нет</span><span lang="en">There is no such page</span></h1>
+<p><span lang="ru">Возможно, адрес изменился или в нём опечатка. Начните с главной или откройте оглавление.</span><span lang="en">The address may have changed or has a typo. Start from the home page or open the contents.</span></p>
+<div class="row"><a href="/plumos-website/"><span lang="ru">На главную</span><span lang="en">Home</span></a><a class="alt" href="/plumos-website/ru/"><span lang="ru">Документация</span><span lang="en">Documentation</span></a></div>
+</main>
+<script>
+(function(){var l=null;try{l=localStorage.getItem("plum-lang");}catch(e){}
+if(l!=="ru"&&l!=="en"){l=/^ru\b/i.test(navigator.language||"")?"ru":"en";}
+document.documentElement.lang=l;
+document.querySelectorAll("a.alt").forEach(function(a){a.setAttribute("href","/plumos-website/"+l+"/");});})();
+</script>
+</body>
+</html>
