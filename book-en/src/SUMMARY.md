@@ -2,6 +2,7 @@
 
 [About](introduction.md)
 
+- [Architecture](architecture.md)
 - [Download](download.md)
 - [Project status](status.md)
 - [Roadmap](roadmap.md)

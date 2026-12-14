@@ -2,6 +2,7 @@
 
 [О системе](introduction.md)
 
+- [Архитектура](architecture.md)
 - [Скачать](download.md)
 - [Состояние проекта](status.md)
 - [Дорожная карта](roadmap.md)

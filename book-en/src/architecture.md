@@ -1,0 +1,86 @@
+# Architecture
+
+How PlumOS is built. This is an overview: the details of each part are in the Handbook and in the ABI reference. Every
+part has its own status, and that does not mean the whole system is ready; the overall picture is on the
+[Project status](status.md) page.
+
+<p class="st-legend"><span class="st ok">Implemented</span> <span class="st pt">Partly implemented</span> <span class="st ex">Experimental</span> <span class="st pl">Planned</span></p>
+
+```text
+ Applications and ecosystem   apps · ppm · store · runtime
+ User-space services          networking · file system · drivers
+ Graphics stack               Pireon · compositor · windows
+ ─────────────── system calls and IPC channels: the only door into the kernel ───────────────
+ PHMK, hybrid kernel          scheduling · memory · IPC · security · system calls
+ Hardware abstraction         x86_64 · aarch64 · interrupts · devices
+```
+
+The diagram is simplified: it shows the layers, not how ready each part is.
+
+## PHMK: hybrid kernel <span class="st ok">Implemented in QEMU</span>
+
+PHMK (PlumOS Hybrid Modular Kernel) is a modular monolithic kernel with elements of a microkernel. It is not a pure
+microkernel. Each part of the system has three possible places:
+
+1. **In the kernel**: the scheduler and threads, memory, IPC and channels, rights, interrupts and the timer, the system
+   call entry. This is what the system cannot work or stay isolated without.
+2. **A kernel module** (`.plkmod`): optional code that runs at kernel speed. It is trusted like the kernel.
+3. **A service in user space**: the default for new code. The file system and the network stack run as services on
+   x86_64, and so do the drivers. New drivers are not added to the kernel.
+
+The main architecture is x86_64 (with several processor cores). For aarch64 the same code builds into one image for
+different hardware, and the board is detected from the device tree at start-up: <span class="st pt">Partly implemented</span>
+
+## Services and drivers <span class="st pt">Partly implemented</span>
+
+Services are managed by `supervised`: it starts them and restarts them after a failure. Drivers are matched by `devd`.
+Every driver is a separate process, and it gets rights to the hardware (PCI, device memory, interrupts) from its own
+`driver.plconf`. A driver failure stops its process, not the kernel. The driver interface (driver ABI) is at
+version 1.2.
+
+There are drivers for network, keyboard and mouse, USB and sound. Some of the small services are still stubs, and
+they are marked in the status table.
+
+A limit to know about: there is no IOMMU yet, so a driver that can start DMA can technically write to any memory.
+
+## PlumFS and the directory layout <span class="st ok">Implemented in QEMU</span>
+
+The root is split into an unchangeable `/System` (system files, kernel, services; read-only, updated through a pair of
+A/B slots) and a changeable `/Data` (settings and user data). Programs live in `/Apps`. The PlumFS file system survives
+power loss: this was checked with dozens of cuts during writes in QEMU.
+
+## Plum ABI <span class="st ok">Implemented</span>
+
+The kernel's own interface: 259 system calls, ABI version 1.0.0, numbers never change and are never reused. The
+numbers borrowed from FreeBSD and the contents of the interface are described in the [ABI reference](handbook/reference/abi.md).
+
+## Pireon and the graphics stack <span class="st ex">Experimental</span>
+
+A compositor puts frames on the screen, and a program draws into a buffer. By the project's decision the client
+(through Pireon) owns the frame buffer and the compositor owns presenting it, as in modern graphics stacks. The kernel
+has surfaces and system calls to create and present them, and compositing runs on the processor. There is no
+synchronisation with the graphics card yet. This is the state according to the project's notes for October 2026 and
+may be out of date.
+
+## Security <span class="st pt">Partly implemented</span>
+
+- Trust levels: the kernel sets a program's level by its signature (`System`, `VerifiedDev`, `Community`). Unsigned
+  code runs only in a sandbox.
+- Process rights (`CAP_*`) are granted explicitly from the signature and the manifest, not by a path name. There are
+  `pledge` and `unveil`.
+- Applications from `/Apps` and installed third-party ones run in a sandbox without network and system rights, and
+  child processes inherit the limits. Starting a program is allowed only from trusted directories.
+- Boot: a signed manifest, protection against rolling back to an old version, A/B slots and Recovery.
+
+What is missing: disk encryption, an IOMMU, an independent audit. More on the [Security](security.md) page.
+
+## Boot <span class="st pt">Partly implemented</span>
+
+The PlumBoot loader works on x86_64 through UEFI or BIOS and shows a menu. On aarch64 its own loader reads the device
+description and loads the kernel. A system update goes into the inactive A/B slot, and the system rolls back if it
+fails; there is a Recovery mode. All of this has been checked in QEMU on x86_64, and not on real hardware.
+
+## Packages <span class="st ok">ppm: implemented in QEMU</span> <span class="st ex">Store: experimental</span>
+
+`ppm` installs and updates signed packages. The signature sets the trust level of an installed program. The app store
+exists as an internal development and is not public yet.

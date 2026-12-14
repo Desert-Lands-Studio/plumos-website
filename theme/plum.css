@@ -165,3 +165,17 @@ blockquote { border-radius: var(--plum-radius); border-inline-start: 4px solid v
 .light .content .rm-chips .no, .rust .content .rm-chips .no { background: #FBEBD0; color: #8A5A00; }
 .content .rm-note { color: var(--sidebar-fg); font-size: 1.3rem; }
 @media (max-width: 760px) { .content .rm-steps { grid-template-columns: 1fr; } }
+
+/* status chips used in text and on the architecture page */
+.content .st { display: inline-block; margin-inline-start: 4px; padding: 2px 12px; border-radius: 12px; font-size: 1.2rem; font-weight: 500; line-height: 1.5; vertical-align: middle; letter-spacing: 0; }
+.content .st.ok { background: #1E3A28; color: #8FE0A8; }
+.content .st.pt { background: #3A2A12; color: #F0C27A; }
+.content .st.ex { background: #2A1B3A; color: #D9B3F0; }
+.content .st.pl { background: #262626; color: #A8A8A8; }
+.light .content .st.ok, .rust .content .st.ok { background: #DFF3E6; color: #1E6B3A; }
+.light .content .st.pt, .rust .content .st.pt { background: #FBEBD0; color: #8A5A00; }
+.light .content .st.ex, .rust .content .st.ex { background: #EBDDF5; color: #5A2A7A; }
+.light .content .st.pl, .rust .content .st.pl { background: #E6E6E6; color: #555555; }
+.content .st-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.content .st-legend .st { margin: 0; }
+.content h2 .st { font-size: 1.2rem; margin-inline-start: 12px; }

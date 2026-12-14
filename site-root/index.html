@@ -38,6 +38,23 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:va
 .dd-menu a{min-height:32px;padding:0 var(--s3);border-radius:4px;display:flex;align-items:center;font-size:13px;color:var(--mut);white-space:nowrap}
 .dd-menu a:hover{background:#2E2E2E;color:#F5F5F5}
 .caps button[data-l]{min-width:36px;justify-content:center;padding:0}
+.btn.alt{background:var(--panel);color:var(--mut)}
+.btn.alt:hover{background:#2E2E2E;color:#F5F5F5}
+.hero-text>.pill{margin-top:var(--s1)}
+.arch{width:100%;max-width:760px;display:flex;flex-direction:column;gap:var(--s2);text-align:left}
+.layer{background:var(--panel);border-radius:6px;padding:var(--s3) var(--s4);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s4)}
+.layer b{font-size:14px;font-weight:600}
+.layer .items{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.layer .items span{background:var(--bg);border-radius:999px;padding:var(--s1) var(--s3);font-size:12px;color:var(--mut)}
+.layer.core{border:1px solid var(--plum);background:#1a0a1a}
+.layer.core b{color:var(--plum-t)}
+.door{text-align:center;font-size:12px;color:var(--dim);padding:var(--s1) 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.sts{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:auto;padding-top:var(--s2)}
+.st{border-radius:12px;padding:var(--s1) var(--s3);font-size:12px;line-height:1.4}
+.st.ok{background:#1E3A28;color:#8FE0A8}
+.st.pt{background:#3A2A12;color:#F0C27A}
+.st.ex{background:#2A1B3A;color:#D9B3F0}
+.st.pl{background:#262626;color:#A8A8A8}
 html[lang=ru] span[lang=en],html[lang=en] span[lang=ru]{display:none}
 .caps .on{background:var(--plum);color:#fff;font-weight:500}
 header>.caps:last-child{justify-self:end;flex-wrap:nowrap}
@@ -92,6 +109,7 @@ footer a:hover{color:#F5F5F5}footer a{text-decoration:underline;text-underline-o
 <nav class="caps" aria-label="Основная">
 <div class="dd"><button type="button" class="dd-b" aria-expanded="false" aria-haspopup="true"><span lang="ru">О системе</span><span lang="en">About</span></button><div class="dd-menu">
 <a href="ru/"><span lang="ru">О системе</span><span lang="en">About</span></a>
+<a href="ru/architecture.html"><span lang="ru">Архитектура</span><span lang="en">Architecture</span></a>
 <a href="ru/status.html"><span lang="ru">Состояние проекта</span><span lang="en">Project status</span></a>
 <a href="ru/roadmap.html"><span lang="ru">Дорожная карта</span><span lang="en">Roadmap</span></a>
 </div></div>
@@ -119,10 +137,11 @@ footer a:hover{color:#F5F5F5}footer a{text-decoration:underline;text-underline-o
 
 <section class="hero">
 <div class="hero-text">
-<div class="eyebrow"><span lang="ru">Операционная система на Rust</span><span lang="en">An operating system in Rust</span></div>
-<h1><span lang="ru">Гибридное ядро. Драйверы в отдельных процессах.</span><span lang="en">A hybrid kernel. Drivers in separate processes.</span></h1>
-<p class="lead"><span lang="ru">PlumOS написана с нуля: собственный ABI, форматы исполняемых файлов и пакетов, менеджер пакетов <code>ppm</code>, магазин и графический стек.</span><span lang="en">PlumOS is written from scratch: its own ABI, executable and package formats, the <code>ppm</code> package manager, a store and a graphics stack.</span></p>
-<div class="hero-act"><a class="btn" href="ru/download.html"><span lang="ru">Скачать</span><span lang="en">Download</span></a><div class="pill"><s></s><span lang="ru">Официальных выпусков пока нет · снимок 0.1.0-dev.1</span><span lang="en">No official releases yet · snapshot 0.1.0-dev.1</span></div></div>
+<div class="eyebrow"><span lang="ru">Операционная система</span><span lang="en">An operating system</span></div>
+<h1><span lang="ru">Система, созданная с нуля</span><span lang="en">A system built from the ground up</span></h1>
+<p class="lead"><span lang="ru">PlumOS: собственное гибридное ядро, собственный ABI, форматы и менеджер пакетов <code>ppm</code>. Драйверы и службы работают отдельными процессами.</span><span lang="en">PlumOS has its own hybrid kernel, its own ABI, formats and the <code>ppm</code> package manager. Drivers and services run as separate processes.</span></p>
+<div class="hero-act"><a class="btn" href="ru/download.html"><span lang="ru">Скачать</span><span lang="en">Download</span></a><a class="btn alt" href="ru/handbook/"><span lang="ru">Документация</span><span lang="en">Documentation</span></a><a class="btn alt" href="ru/introduction.html"><span lang="ru">Знакомство с системой</span><span lang="en">Get to know the system</span></a></div>
+<div class="pill"><s></s><span lang="ru">Официальных выпусков пока нет · снимок 0.1.0-dev.1</span><span lang="en">No official releases yet · snapshot 0.1.0-dev.1</span></div>
 </div>
 <div class="win">
 <div class="win-bar"><span>plumos · server · QEMU x86_64</span><span class="win-ctl" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path class="shape" d="M3 12 12 6.5 21 12 12 17.5Z"/></svg></i><i><svg viewBox="0 0 24 24"><path class="shape" d="M12 3.4 19.5 7.7V16.3L12 20.6 4.5 16.3V7.7Z"/></svg></i><i><svg viewBox="0 0 24 24"><path class="x" d="M6 6 18 18M18 6 6 18"/></svg></i></span></div>
@@ -143,13 +162,48 @@ Welcome to PlumOS
 </div>
 </section>
 
-<section class="sec" aria-labelledby="h-how">
-<div class="sec-head"><div class="eyebrow"><span lang="ru">Как устроена</span><span lang="en">How it works</span></div><h2 id="h-how"><span lang="ru">Четыре решения, на которых всё держится</span><span lang="en">Four decisions everything rests on</span></h2></div>
+<section class="sec" aria-labelledby="h-phil">
+<div class="sec-head"><div class="eyebrow"><span lang="ru">Философия</span><span lang="en">Philosophy</span></div><h2 id="h-phil"><span lang="ru">На чём стоит PlumOS</span><span lang="en">What PlumOS stands on</span></h2><p><span lang="ru">Это принципы проекта. Что из них уже работает, написано в состоянии проекта.</span><span lang="en">These are the project principles. What already works is written in the project status.</span></p></div>
 <div class="tiles">
-<div class="tile"><span>01</span><b><span lang="ru">Гибридное ядро</span><span lang="en">Hybrid kernel</span></b><div><span lang="ru">Это не чистое микроядро: всё, что можно, вынесено в службы и драйверы вне ядра.</span><span lang="en">Not a pure microkernel: everything that can be moved out is in services and drivers outside the kernel.</span></div></div>
-<div class="tile"><span>02</span><b><span lang="ru">Драйверы-процессы</span><span lang="en">Drivers as processes</span></b><div><span lang="ru">Драйверы работают в отдельных процессах. Сбой драйвера не должен приводить к отказу всей системы. Доступ к ресурсам контролируется правами.</span><span lang="en">Drivers run in separate processes. A driver failure should not bring down the whole system. Access to resources is controlled by rights.</span></div></div>
-<div class="tile"><span>03</span><b><span lang="ru">Свой ABI</span><span lang="en">Its own ABI</span></b><div><span lang="ru">Собственный ABI с 259 системными вызовами. Спецификация описывает интерфейсы PlumOS и числа, заимствованные у FreeBSD.</span><span lang="en">Its own ABI with 259 system calls. The specification describes the PlumOS interfaces and the numbers borrowed from FreeBSD.</span></div></div>
-<div class="tile"><span>04</span><b><span lang="ru">Проверка подписей</span><span lang="en">Signature checks</span></b><div><span lang="ru">Ядро определяет уровень доверия по подписи. Неподписанный код запускается только в песочнице. Пакеты ставит <code>ppm</code>.</span><span lang="en">The kernel sets the trust level by signature. Unsigned code runs only in a sandbox. Packages are installed with <code>ppm</code>.</span></div></div>
+<div class="tile"><span>01</span><b><span lang="ru">Универсальность</span><span lang="en">Universal</span></b><div><span lang="ru">Одна система для разных сценариев: от консольного сервера до рабочего стола. Профили сборки отличаются набором компонентов, а не устройством ядра.</span><span lang="en">One system for different uses: from a console server to a desktop. Build profiles differ in the set of components, not in the kernel.</span></div></div>
+<div class="tile"><span>02</span><b><span lang="ru">Баланс</span><span lang="en">Balanced</span></b><div><span lang="ru">Скорость, безопасность и удобство без перекоса в одну сторону. Небольшой размер и скромные требования: загрузка от 128 МиБ памяти.</span><span lang="en">Speed, security and convenience without leaning one way. Small size and modest requirements: it boots from 128 MiB of memory.</span></div></div>
+<div class="tile"><span>03</span><b><span lang="ru">Локальность</span><span lang="en">Local-first</span></b><div><span lang="ru">Данные остаются на вашем устройстве. Отказ от телеметрии это правило проекта.</span><span lang="en">Your data stays on your device. Having no telemetry is a rule of the project.</span></div></div>
+<div class="tile"><span>04</span><b><span lang="ru">Безопасность</span><span lang="en">Security</span></b><div><span lang="ru">Изоляция процессов, явные права, проверка подписей. Чего пока нет, описано на странице «Безопасность».</span><span lang="en">Process isolation, explicit rights, signature checks. What is still missing is described on the Security page.</span></div></div>
+</div>
+</section>
+<section class="sec" aria-labelledby="h-arch">
+<div class="sec-head"><div class="eyebrow"><span lang="ru">Архитектура</span><span lang="en">Architecture</span></div><h2 id="h-arch"><span lang="ru">Как устроена PlumOS</span><span lang="en">How PlumOS is built</span></h2><p><span lang="ru">Схема упрощённая: она показывает слои, а не готовность компонентов. Статусы на странице «Архитектура».</span><span lang="en">The diagram is simplified: it shows the layers, not how ready each part is. Statuses are on the Architecture page.</span></p></div>
+<div class="arch">
+<div class="layer "><div><b><span lang="ru">Приложения и экосистема</span><span lang="en">Applications and ecosystem</span></b></div><div class="items"><span><span lang="ru">Приложения</span><span lang="en">Apps</span></span><span>ppm</span><span><span lang="ru">Магазин</span><span lang="en">Store</span></span><span><span lang="ru">Среда выполнения</span><span lang="en">Runtime</span></span></div></div>
+<div class="layer "><div><b><span lang="ru">Службы пользовательского пространства</span><span lang="en">User-space services</span></b></div><div class="items"><span><span lang="ru">Сеть</span><span lang="en">Networking</span></span><span><span lang="ru">Файловая система</span><span lang="en">File system</span></span><span><span lang="ru">Драйверы</span><span lang="en">Drivers</span></span></div></div>
+<div class="layer "><div><b><span lang="ru">Графический стек</span><span lang="en">Graphics stack</span></b></div><div class="items"><span>Pireon</span><span><span lang="ru">Композитор</span><span lang="en">Compositor</span></span><span><span lang="ru">Окна</span><span lang="en">Windows</span></span></div></div>
+<div class="door"><span lang="ru">системные вызовы и каналы IPC: единственная дверь в ядро</span><span lang="en">system calls and IPC channels: the only door into the kernel</span></div>
+<div class="layer core"><div><b><span lang="ru">PHMK: гибридное ядро</span><span lang="en">PHMK: hybrid kernel</span></b></div><div class="items"><span><span lang="ru">Планировщик</span><span lang="en">Scheduling</span></span><span><span lang="ru">Память</span><span lang="en">Memory</span></span><span>IPC</span><span><span lang="ru">Права</span><span lang="en">Security</span></span><span><span lang="ru">Системные вызовы</span><span lang="en">Syscalls</span></span></div></div>
+<div class="layer "><div><b><span lang="ru">Абстракция оборудования</span><span lang="en">Hardware abstraction</span></b></div><div class="items"><span>x86_64</span><span>aarch64</span><span><span lang="ru">Прерывания</span><span lang="en">Interrupts</span></span><span><span lang="ru">Устройства</span><span lang="en">Devices</span></span></div></div>
+</div>
+<div class="tiles">
+<div class="tile"><b><span lang="ru">Гибридное ядро</span><span lang="en">Hybrid kernel</span></b><div><span lang="ru">Это не чистое микроядро: всё, что можно, вынесено в службы и драйверы вне ядра.</span><span lang="en">Not a pure microkernel: everything that can be moved out is in services and drivers outside the kernel.</span></div></div>
+<div class="tile"><b><span lang="ru">Драйверы-процессы</span><span lang="en">Drivers as processes</span></b><div><span lang="ru">Драйверы работают в отдельных процессах. Сбой драйвера не должен приводить к отказу всей системы. Доступ к ресурсам контролируется правами.</span><span lang="en">Drivers run in separate processes. A driver failure should not bring down the whole system. Access to resources is controlled by rights.</span></div></div>
+<div class="tile"><b><span lang="ru">Свой ABI</span><span lang="en">Its own ABI</span></b><div><span lang="ru">Собственный ABI с 259 системными вызовами. Спецификация описывает интерфейсы PlumOS и числа, заимствованные у FreeBSD.</span><span lang="en">Its own ABI with 259 system calls. The specification describes the PlumOS interfaces and the numbers borrowed from FreeBSD.</span></div></div>
+<div class="tile"><b><span lang="ru">Проверка подписей</span><span lang="en">Signature checks</span></b><div><span lang="ru">Ядро определяет уровень доверия по подписи. Неподписанный код запускается только в песочнице. Пакеты ставит <code>ppm</code>.</span><span lang="en">The kernel sets the trust level by signature. Unsigned code runs only in a sandbox. Packages are installed with <code>ppm</code>.</span></div></div>
+</div>
+<a class="btn alt" href="ru/architecture.html"><span lang="ru">Подробно об архитектуре</span><span lang="en">Architecture in detail</span></a>
+</section>
+<section class="sec" aria-labelledby="h-prof">
+<div class="sec-head"><div class="eyebrow"><span lang="ru">Профили</span><span lang="en">Profiles</span></div><h2 id="h-prof"><span lang="ru">Одна система, разный состав</span><span lang="en">One system, different sets</span></h2><p><span lang="ru">Профиль задаёт, из чего собрана система. Образ и носитель выбираются отдельно.</span><span lang="en">A profile sets what the system is made of. The image and the medium are chosen separately.</span></p></div>
+<div class="tiles">
+<div class="tile"><b>Minimal</b><div><span lang="ru">Консольная система: ядро, драйверы, оболочка, базовые утилиты, сеть, <code>ppm</code> и консольный установщик.</span><span lang="en">A console system: kernel, drivers, shell, base utilities, network, <code>ppm</code> and the console installer.</span></div><div class="sts"><span class="st ok"><span lang="ru">Проверено в QEMU</span><span lang="en">Checked in QEMU</span></span></div></div>
+<div class="tile"><b>Server</b><div><span lang="ru">Набор Minimal со своим составом служб, без Wi-Fi, Bluetooth и звука. Цель версии 0.1, x86_64.</span><span lang="en">The Minimal set with its own services, without Wi-Fi, Bluetooth and audio. The goal of version 0.1, x86_64.</span></div><div class="sts"><span class="st ok"><span lang="ru">Проверено в QEMU</span><span lang="en">Checked in QEMU</span></span><span class="st pt"><span lang="ru">Железо не проверено</span><span lang="en">Hardware not checked</span></span></div></div>
+<div class="tile"><b>Desktop</b><div><span lang="ru">Minimal плюс композитор, рабочий стол, приложения, шрифты, звук, первая настройка и графический установщик.</span><span lang="en">Minimal plus a compositor, desktop shell, apps, fonts, sound, first-boot setup and a graphical installer.</span></div><div class="sts"><span class="st ex"><span lang="ru">Экспериментальное</span><span lang="en">Experimental</span></span><span class="st pt"><span lang="ru">ISO этого профиля пока не грузится</span><span lang="en">ISO of this profile does not boot yet</span></span></div></div>
+</div>
+</section>
+<section class="sec" aria-labelledby="h-eco">
+<div class="sec-head"><div class="eyebrow"><span lang="ru">Экосистема</span><span lang="en">Ecosystem</span></div><h2 id="h-eco"><span lang="ru">Что вокруг ядра</span><span lang="en">What surrounds the kernel</span></h2><p><span lang="ru">У каждой части свой статус: реализовано, частично, экспериментальное или запланировано.</span><span lang="en">Every part has its own status: implemented, partly, experimental or planned.</span></p></div>
+<div class="tiles">
+<div class="tile"><b>Plum Desktop</b><div><span lang="ru">Графическая среда: композитор, оконный менеджер, оболочка и приложения.</span><span lang="en">The graphical environment: compositor, window manager, shell and apps.</span></div><div class="sts"><span class="st ex"><span lang="ru">Экспериментальное</span><span lang="en">Experimental</span></span></div></div>
+<div class="tile"><b>ppm</b><div><span lang="ru">Менеджер пакетов: подписанные пакеты, обновление и магазин приложений.</span><span lang="en">The package manager: signed packages, updates and an app store.</span></div><div class="sts"><span class="st ok"><span lang="ru">ppm: проверено в QEMU</span><span lang="en">ppm: checked in QEMU</span></span><span class="st ex"><span lang="ru">Магазин: экспериментальное</span><span lang="en">Store: experimental</span></span></div></div>
+<div class="tile"><b>Pireon</b><div><span lang="ru">Собственный графический интерфейс: поверхности, показ кадра и синхронизация.</span><span lang="en">Own graphics interface: surfaces, presenting frames and synchronisation.</span></div><div class="sts"><span class="st ex"><span lang="ru">Экспериментальное</span><span lang="en">Experimental</span></span></div></div>
+<div class="tile"><b><span lang="ru">Безопасность</span><span lang="en">Security</span></b><div><span lang="ru">Уровни доверия по подписи, права процессов, песочница приложений.</span><span lang="en">Trust levels by signature, process rights, an application sandbox.</span></div><div class="sts"><span class="st pt"><span lang="ru">Частично реализовано</span><span lang="en">Partly implemented</span></span><span class="st pl"><span lang="ru">Шифрование диска: запланировано</span><span lang="en">Disk encryption: planned</span></span></div></div>
 </div>
 </section>
 

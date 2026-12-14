@@ -5,6 +5,24 @@
 
 Goal of version 0.1: the console `server` profile on x86_64.
 
+## Component status
+
+| Component | Status | What was checked |
+|---|---|---|
+| PHMK kernel, x86_64 | Implemented in QEMU | boot, login, scheduler, rights, a minute and a half of running under load |
+| PHMK kernel, aarch64 | Partly implemented | it builds, early runs on individual devices |
+| Plum ABI 1.0.0 | Implemented | 259 calls, the ABI version and the compatibility rules are fixed |
+| PlumFS | Implemented in QEMU | data survives shutdown and power loss |
+| PlumBoot loader | Partly implemented | x86_64: menu, A/B update, rollback, Recovery in QEMU; real hardware not checked |
+| ppm | Implemented in QEMU | installing and updating signed packages |
+| Store | Experimental | internal development, not public |
+| Pireon | Experimental | surfaces and a compositor exist, no synchronisation with the graphics card |
+| Desktop | Experimental | install, login, terminal, files, browser in QEMU; the ISO of this profile does not boot yet |
+| Security | Partly implemented | signatures, rights, sandbox, rollback protection; no disk encryption, IOMMU or audit |
+
+Statuses: "Implemented" works, "Partly implemented" works only in some places, "Experimental" works but may change
+and carries no promises, "Planned" has not started. The table reflects 14 December 2026.
+
 ## Verified in QEMU
 
 - boot, login, console, shell scripts;
