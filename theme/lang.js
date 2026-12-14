@@ -1,4 +1,6 @@
-// Language switch in the top bar: same page in the other language, or the other book's root when it has no such page.
+// Language switch in the top bar. The text changes in place: the other language's page is fetched and swapped into
+// the current one, the address is updated with the History API, the layout, theme and scroll position stay.
+// Anything unexpected falls back to an ordinary page load, so the worst case is a normal link.
 (function () {
   "use strict";
   var LANGS = [["ru", "RU", "Русский"], ["en", "EN", "English"]];
@@ -11,20 +13,85 @@
   function target(parts, lang) {
     return parts.base + lang + "/" + parts.rest;
   }
-  if (typeof module !== "undefined") { module.exports = { split: split, target: target }; }
+  function activeName(rest) {
+    return rest === "" ? "introduction.html" : rest;
+  }
+  if (typeof module !== "undefined") { module.exports = { split: split, target: target, activeName: activeName }; }
   if (typeof document === "undefined") { return; }
 
-  function init() {
+  function get(url) {
+    return fetch(url, { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) { throw new Error(r.status); }
+      return r.text();
+    });
+  }
+
+  // sidebar: the other book's chapter list, links made absolute so they work from any page depth
+  function buildSidebar(base, lang, rest) {
+    return get(base + lang + "/toc.html").then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      var ol = doc.querySelector("ol.chapter");
+      if (!ol) { throw new Error("no toc"); }
+      var active = activeName(rest).split("#")[0].split("?")[0];
+      ol.querySelectorAll("a[href]").forEach(function (a) {
+        var href = a.getAttribute("href");
+        a.removeAttribute("target");
+        a.setAttribute("href", base + lang + "/" + href);
+        a.classList.toggle("active", href === active);
+      });
+      return ol;
+    });
+  }
+
+  function swap(url, parts, code, rootFallback) {
+    var pageUrl = url.split("#")[0];
+    return get(pageUrl).catch(function () {
+      if (!rootFallback) { throw new Error("missing"); }
+      pageUrl = parts.base + code + "/";
+      return get(pageUrl);
+    }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      var content = document.querySelector("#content");
+      var newContent = doc.querySelector("#content");
+      var title = document.querySelector(".menu-title");
+      var newTitle = doc.querySelector(".menu-title");
+      var box = document.querySelector("#sidebar mdbook-sidebar-scrollbox");
+      if (!content || !newContent || !title || !newTitle) { throw new Error("layout"); }
+      var rest = split(pageUrl) ? split(pageUrl).rest : "";
+      return buildSidebar(parts.base, code, rest).then(function (ol) {
+        var scroll = window.scrollY, inner = content.scrollTop;
+        content.innerHTML = newContent.innerHTML;
+        title.textContent = newTitle.textContent;
+        document.title = doc.title;
+        document.documentElement.lang = code;
+        if (box) { box.innerHTML = ""; box.appendChild(ol); }
+        var hash = pageUrl === url.split("#")[0] && url.indexOf("#") >= 0 ? url.slice(url.indexOf("#")) : "";
+        history.pushState({ plumLang: code }, "", pageUrl + hash);
+        shown = location.pathname;
+        try { localStorage.setItem("plum-lang", code); } catch (e) {}
+        if (window.hljs) {
+          content.querySelectorAll("pre code").forEach(function (c) { try { window.hljs.highlightElement(c); } catch (e) {} });
+        }
+        if (location.hash) {
+          var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (el) { el.scrollIntoView(); }
+        } else { window.scrollTo(0, scroll); content.scrollTop = inner; }
+        render();
+      });
+    });
+  }
+
+  function render() {
     var parts = split(location.pathname);
-    if (!parts) { return; }
     var bar = document.querySelector(".right-buttons");
-    if (!bar || bar.querySelector(".plum-lang")) { return; }
+    if (!parts || !bar) { return; }
+    var old = bar.querySelector(".plum-lang");
+    if (old) { old.remove(); }
 
     var box = document.createElement("div");
     box.className = "plum-lang";
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", "Language / Язык");
-
     LANGS.forEach(function (l) {
       var code = l[0];
       if (code === parts.lang) {
@@ -41,18 +108,22 @@
       a.title = l[2];
       a.href = target(parts, code) + location.search + location.hash;
       a.addEventListener("click", function (ev) {
+        if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button !== 0) { return; }
         ev.preventDefault();
-        var url = a.href;
-        var root = parts.base + code + "/";
-        try { localStorage.setItem("plum-lang", code); } catch (e) {}
-        fetch(url.split("#")[0], { method: "HEAD" }).then(function (r) {
-          location.href = r.ok ? url : root;
-        }, function () { location.href = root; });
+        var fallback = parts.base + code + "/";
+        swap(a.href, parts, code, true).catch(function () {
+          try { localStorage.setItem("plum-lang", code); } catch (e) {}
+          location.href = fallback;
+        });
       });
       box.appendChild(a);
     });
     bar.insertBefore(box, bar.firstChild);
   }
 
-  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
+  // back and forward: the page and the sidebar must match the address, a plain reload does that
+  var shown = location.pathname;
+  window.addEventListener("popstate", function () { if (location.pathname !== shown) { location.reload(); } });
+
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", render); } else { render(); }
 })();
