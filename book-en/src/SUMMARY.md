@@ -8,3 +8,4 @@
 - [Hardware Notes](hardware.md)
 - [Security](security.md)
 - [Handbook](handbook/README.md)
+  - [Reference: PlumOS ABI](handbook/reference/abi.md)

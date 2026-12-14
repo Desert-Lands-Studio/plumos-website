@@ -1,3 +1,4 @@
 # source file in plumdocs -> page in the Handbook. One line per page, language is Russian.
 # Only add a file here after it has been read and checked for internal paths, addresses and third-party material.
 architecture/abi-whats-native.md handbook/reference/abi.md
+# The English copy lives in book-en/src/handbook/reference/abi.md and is translated by hand: update it together with the Russian page.
