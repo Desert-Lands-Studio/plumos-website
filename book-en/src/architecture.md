@@ -6,14 +6,14 @@ part has its own status, and that does not mean the whole system is ready; the o
 
 <p class="st-legend"><span class="st ok">Implemented</span> <span class="st pt">Partly implemented</span> <span class="st ex">Experimental</span> <span class="st pl">Planned</span></p>
 
-```text
- Applications and ecosystem   apps · ppm · store · runtime
- User-space services          networking · file system · drivers
- Graphics stack               Pireon · compositor · windows
- ─────────────── system calls and IPC channels: the only door into the kernel ───────────────
- PHMK, hybrid kernel          scheduling · memory · IPC · security · system calls
- Hardware abstraction         x86_64 · aarch64 · interrupts · devices
-```
+<div class="layers">
+<div><b>Applications and ecosystem</b><span>apps · ppm · store · runtime</span></div>
+<div><b>User-space services</b><span>networking · file system · drivers</span></div>
+<div><b>Graphics stack</b><span>Pireon · compositor · windows</span></div>
+<div class="door">system calls and IPC channels: the only door into the kernel</div>
+<div class="core"><b>PHMK, hybrid kernel</b><span>scheduling · memory · IPC · security · system calls</span></div>
+<div><b>Hardware abstraction</b><span>x86_64 · aarch64 · interrupts · devices</span></div>
+</div>
 
 The diagram is simplified: it shows the layers, not how ready each part is.
 
