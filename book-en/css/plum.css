@@ -239,3 +239,9 @@ table th { text-align: start; }
 .chapter li.part-title { margin: 16px 12px 4px; font-size: 1.1rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sidebar-fg); opacity: .6; }
 
 .content table .st { white-space: nowrap; margin-inline-start: 0; }
+
+/* back to the main page */
+.plum-home { display: inline-flex; align-items: center; align-self: center; gap: 6px; height: 2.8rem; margin-inline-start: 8px; padding: 0 12px; border-radius: 999px; background: var(--sidebar-bg); color: var(--icons); font-size: 1.3rem; font-weight: 500; line-height: 1; }
+.plum-home:hover { background: var(--theme-hover); color: var(--icons-hover); text-decoration: none; }
+.plum-home svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 640px) { .plum-home { width: 2.8rem; justify-content: center; padding: 0; margin-inline-start: 4px; } .plum-home span { display: none; } }

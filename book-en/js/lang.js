@@ -90,10 +90,30 @@ try {
     });
   }
 
+  // "back to the main page" button next to the sidebar toggle
+  function renderHome(parts) {
+    var left = document.querySelector(".left-buttons");
+    if (!left) { return; }
+    var a = left.querySelector(".plum-home");
+    if (!a) {
+      a = document.createElement("a");
+      a.className = "plum-home";
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/></svg><span></span>';
+      left.appendChild(a);
+    }
+    var text = parts.lang === "ru" ? "Главная" : "Home";
+    a.href = parts.base;
+    a.title = text;
+    a.setAttribute("aria-label", text);
+    a.querySelector("span").textContent = text;
+    a.onclick = function () { try { localStorage.setItem("plum-lang", parts.lang); } catch (e) {} };
+  }
+
   function render() {
     var parts = split(location.pathname);
     var bar = document.querySelector(".right-buttons");
     if (!parts || !bar) { return; }
+    renderHome(parts);
     var old = bar.querySelector(".plum-lang");
     if (old) { old.remove(); }
 
