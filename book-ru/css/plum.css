@@ -108,8 +108,8 @@ blockquote { border-radius: var(--plum-radius); border-inline-start: 4px solid v
 .theme-popup { border-radius: var(--plum-radius); }
 
 /* language switch in the top bar (theme/lang.js) */
-.plum-lang { display: flex; align-items: center; gap: 2px; background: var(--sidebar-bg); border-radius: 999px; padding: 2px; margin-inline-end: 1rem; }
-.plum-lang a, .plum-lang-current { display: flex; align-items: center; min-height: 4rem; padding: 0 1.4rem; border-radius: 999px; font-size: 1.3rem; font-weight: 500; line-height: 1; }
+.plum-lang { display: flex; align-items: center; gap: 1px; background: var(--sidebar-bg); border-radius: 999px; padding: 2px; margin-inline-end: 1rem; }
+.plum-lang a, .plum-lang-current { display: flex; align-items: center; min-height: 2.6rem; padding: 0 1rem; border-radius: 999px; font-size: 1.2rem; font-weight: 500; line-height: 1; }
 .plum-lang a { color: var(--icons); }
 .plum-lang a:hover { background: var(--theme-hover); color: var(--icons-hover); text-decoration: none; }
 .plum-lang-current { background: #660066; color: #fff; }
