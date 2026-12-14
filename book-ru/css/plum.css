@@ -225,3 +225,12 @@ table th { text-align: start; }
   .content table th, .content table td { min-width: 7.5em; }
   .content pre { max-width: 100%; overflow-x: auto; }
 }
+
+/* layer diagram (architecture page) */
+.layers{display:flex;flex-direction:column;gap:8px;margin:24px 0;font-size:13px}
+.layers div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:12px 16px;background:var(--sidebar-bg);border-radius:6px}
+.layers b{font-weight:600}
+.layers span{color:var(--sidebar-fg)}
+.layers .core{background:#660066;color:#fff}
+.layers .core span{color:#e7c9e7}
+.layers .door{justify-content:center;background:none;padding:4px 0;font-size:12px;color:var(--sidebar-fg);text-align:center;border-block:1px dashed var(--sidebar-spacer);border-radius:0}
