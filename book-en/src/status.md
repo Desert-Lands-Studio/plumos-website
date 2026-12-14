@@ -15,7 +15,7 @@ Goal of version 0.1: the console `server` profile on x86_64.
 - networking and the `ppm` package manager;
 - desktop install and first login.
 
-## Not done yet
+## Planned and not done
 
 - testing on real hardware;
 - long runs under load (hours; so far only a minute and a half);

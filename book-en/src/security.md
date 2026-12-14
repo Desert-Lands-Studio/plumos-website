@@ -8,7 +8,7 @@ We reply within 7 days. Until there are releases, the `main` branch is supported
 
 ## What is protected
 
-- only signed programs are run; the kernel will not run files changed after signing;
+- signature checks: the kernel sets a program's trust level from its signature. Unsigned or modified-after-signing programs run only in a sandbox with reduced rights, and are rejected under `/System`; only system-trusted kernel modules can be loaded;
 - process rights are granted explicitly, per object, not by path name;
 - drivers run as separate processes, a driver crash does not bring down the kernel;
 - every change in the repositories is checked for private keys.

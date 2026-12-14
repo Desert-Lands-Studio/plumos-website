@@ -6,4 +6,4 @@
 - [Release Notes](release-notes.md)
 - [Безопасность](security.md)
 - [Handbook](handbook/README.md)
-  - [Что в ABI родное](handbook/abi.md)
+  - [ABI PlumOS: реализация и совместимость](handbook/abi.md)
