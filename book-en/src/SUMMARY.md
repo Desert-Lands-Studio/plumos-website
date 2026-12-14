@@ -2,7 +2,9 @@
 
 [About](introduction.md)
 
+- [Download](download.md)
 - [Project status](status.md)
 - [Release Notes](release-notes.md)
+- [Hardware Notes](hardware.md)
 - [Security](security.md)
 - [Handbook](handbook/README.md)

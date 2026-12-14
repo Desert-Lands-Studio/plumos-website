@@ -9,8 +9,10 @@ release notes and the security policy.
 
 ## What is here
 
+- [Download](download.md): images and signatures (no releases yet).
 - [Project status](status.md): what works and what does not.
-- [Release Notes](release-notes.md): what changed.
+- [Release Notes](release-notes.md): what changed and what is known to be broken.
+- [Hardware Notes](hardware.md): which hardware it has been verified on.
 - [Security](security.md): how to report a vulnerability.
 - [Handbook](handbook/README.md): documentation for people writing software for PlumOS (Russian only for now).
 
