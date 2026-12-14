@@ -8,71 +8,72 @@
 <style>
 @font-face{font-family:Rubik;src:url("ru/fonts/Rubik.ttf") format("truetype");font-weight:300 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("ru/fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Plum Icon";src:url("ru/fonts/plum_icon.ttf") format("truetype")}
 *{box-sizing:border-box;box-shadow:none}
 html{scroll-behavior:smooth}
-body{margin:0;background:#0A0A0A;color:#F5F5F5;font:16px/1.5 Rubik,system-ui,sans-serif}
+body{margin:0;background:#0A0A0A;color:#F5F5F5;font:15px/1.5 Rubik,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid #D58BD5;outline-offset:2px}
 code{font-family:"JetBrains Mono",monospace;font-size:.9em;color:#F5F5F5}
-main{max-width:1200px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-direction:column;gap:96px}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;background:#161616;border-radius:999px;padding:6px 18px 6px 6px;min-height:44px}
-.logo i{width:32px;height:32px;border-radius:999px;background:#660066;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600}
-.logo b{font-weight:600;font-size:18px}
-.caps{display:flex;flex-wrap:wrap;gap:6px;background:#161616;border-radius:999px;padding:4px}
-.caps a,.caps span{padding:0 18px;min-height:44px;display:flex;align-items:center;border-radius:999px;color:#C8C8C8}
+main{max-width:1120px;margin:0 auto;padding:16px 24px 40px;display:flex;flex-direction:column;gap:80px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;background:#161616;border-radius:999px;padding:4px 14px 4px 4px;min-height:36px}
+.logo i{width:28px;height:28px;border-radius:999px;background:#660066;display:flex;align-items:center;justify-content:center;color:#fff}
+.bear{width:16px;height:18px}
+.logo b{font-weight:600;font-size:16px}
+.caps{display:flex;flex-wrap:wrap;gap:4px;background:#161616;border-radius:999px;padding:3px}
+.caps a,.caps span{padding:0 14px;min-height:34px;display:flex;align-items:center;border-radius:999px;color:#C8C8C8;font-size:14px}
 .caps a:hover{background:#2E2E2E}
 .caps .on{background:#660066;color:#fff;font-weight:500}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#D58BD5;font-weight:500}
-.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
-.hero-text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px}
-h1{margin:0;font-size:clamp(38px,5.2vw,64px);line-height:1.05;letter-spacing:-.03em;font-weight:600}
-.lead{margin:0;font-size:20px;color:#C8C8C8;max-width:34em}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:500;background:#2E2E2E}
-.btn:hover{background:#3D3D3D}
-.btn.p{background:#660066;color:#fff}.btn.p:hover{background:#7a007a}
-.pill{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:#161616;border-radius:999px;padding:8px 16px;font-size:14px;color:#C8C8C8}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#D58BD5;font-weight:500}
+.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.hero-text{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:clamp(34px,4.6vw,54px);line-height:1.06;letter-spacing:-.03em;font-weight:600}
+.lead{margin:0;font-size:18px;color:#C8C8C8;max-width:34em}
+.btn{display:inline-flex;align-self:flex-start;align-items:center;min-height:40px;padding:0 22px;border-radius:999px;font-weight:500;background:#660066;color:#fff}
+.btn:hover{background:#7a007a}
+.pill{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:#161616;border-radius:999px;padding:6px 14px;font-size:13px;color:#C8C8C8}
 .pill s{width:8px;height:8px;border-radius:99px;background:#E6A23C}
-.term{flex:1 1 440px;min-width:0;background:#161616;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:12px}
-.term-bar{display:flex;align-items:center;gap:8px;padding:0 4px;color:#A8A8A8;font-size:13px}
-.term-bar i{width:10px;height:10px;border-radius:99px;background:#3D3D3D}
-.term-bar span{margin-left:8px}
-.term pre{margin:0;background:#0A0A0A;border-radius:4px;padding:16px;font:13px/1.7 "JetBrains Mono",monospace;color:#D8D8D8;overflow-x:auto}
-.term .c{color:#8A8A8A}.term .a{color:#D58BD5}
-.term-note{margin:0;padding:0 4px;font-size:14px;color:#A8A8A8}
-.term-note a{color:#D58BD5}
-.sec{display:flex;flex-direction:column;gap:32px}
-.sec>div>h2{margin:8px 0 0;font-size:36px;letter-spacing:-.02em;font-weight:600}
+.win{flex:1 1 440px;min-width:0;background:#161616;border-radius:6px;overflow:hidden}
+.win-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 14px;color:#A8A8A8;font-size:13px}
+.win-ctl{display:flex;align-items:center;gap:2px}
+.win-ctl i{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-style:normal;color:#E6E6E6;font-family:"Plum Icon"}
+.win-ctl i:hover{background:#2E2E2E}
+.win-ctl .dia::before{content:"";width:7px;height:7px;background:currentColor;transform:rotate(45deg)}
+.win-ctl .hex{font-size:15px}
+.win-ctl .x{font-size:14px}
+.win pre{margin:0 8px 8px;background:#0A0A0A;border-radius:4px;padding:14px 16px;font:12.5px/1.65 "JetBrains Mono",monospace;color:#D8D8D8;overflow:hidden;white-space:pre;min-height:23.6em}
+.win .c{color:#8A8A8A}.win .g{color:#7FD9A0}.win .a{color:#D58BD5}
+.cur{display:inline-block;width:.6em;height:1.1em;background:#D8D8D8;vertical-align:text-bottom;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.win-note{margin:0;padding:0 14px 10px;font-size:12.5px;color:#8A8A8A}
+.sec{display:flex;flex-direction:column;gap:28px}
+.sec>div>h2{margin:6px 0 0;font-size:32px;letter-spacing:-.02em;font-weight:600}
 .sec>div>p{margin:8px 0 0;color:#C8C8C8;max-width:40em}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.tile{background:#161616;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.tile:hover{background:#1C1C1C}
-.tile span{font-family:"JetBrains Mono",monospace;color:#D58BD5;font-size:14px}
-.tile b{font-size:20px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.tile{background:#161616;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.tile span{font-family:"JetBrains Mono",monospace;color:#D58BD5;font-size:13px}
+.tile b{font-size:18px;font-weight:600}
 .tile div{color:#C8C8C8}
-.two{display:flex;flex-wrap:wrap;gap:12px}
-.card{flex:1 1 360px;min-width:0;background:#161616;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.card h3{margin:0;font-size:18px;font-weight:600}
-.card .big{font-size:24px;font-weight:600}
-.card p{margin:0;color:#C8C8C8}
-.card .more{color:#D58BD5;font-weight:500;min-height:44px;display:flex;align-items:center}
+.two{display:flex;flex-wrap:wrap;gap:10px}
+.card{flex:1 1 340px;min-width:0;background:#161616;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.card h3{margin:0;font-size:17px;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border-radius:999px;padding:4px 14px;font-size:14px}
+.chip{border-radius:999px;padding:3px 12px;font-size:13px}
 .ok{background:#1E3A28;color:#8FE0A8}.no{background:#3A2A12;color:#F0C27A}
-footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:#A8A8A8;font-size:14px;border-top:1px solid #2E2E2E;padding-top:24px}
-footer a{color:#D58BD5}
-@media(max-width:560px){.sec>div>h2{font-size:28px}.caps{border-radius:24px}}
+footer{color:#A8A8A8;font-size:13px;border-top:1px solid #2E2E2E;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:560px){.sec>div>h2{font-size:26px}.caps{border-radius:20px}}
 </style>
 </head>
 <body>
 <main>
 
 <header>
-<a class="logo" href="./"><i>P</i><b>PlumOS</b></a>
+<a class="logo" href="./"><i><svg class="bear" viewBox="0 0 190 218" aria-hidden="true"><path d="M153.501 54C173.659 54 190.001 70.3416 190.001 90.5C190.001 102.45 184.258 113.058 175.382 119.716C176.442 124.979 177 130.424 177 136C177 181.287 140.287 218 95 218C49.7127 218 13 181.287 13 136C13 130.424 13.5568 124.979 14.6172 119.716C5.74188 113.058 0 102.449 0 90.5C0 70.3416 16.3416 54 36.5 54C45.1834 54 53.157 57.0343 59.4229 62.0977C70.184 56.9077 82.2526 54 95 54C107.747 54 119.815 56.9088 130.576 62.0986C136.842 57.0344 144.817 54 153.501 54Z" fill="currentColor"/><path d="M95.8639 43.8801C95.4008 43.8281 95.0583 43.4413 95.0371 42.9757C94.0198 20.6706 114.367 2.32968 137.816 0.0825882C138.35 0.0314577 138.826 0.426907 138.873 0.960813C141.161 26.6301 112.057 45.6984 95.8639 43.8801Z" fill="currentColor"/></svg></i><b>PlumOS</b></a>
 <nav class="caps" aria-label="Основная">
 <a href="ru/status.html">Состояние</a>
 <a href="ru/release-notes.html">Release Notes</a>
+<a href="ru/hardware.html">Hardware Notes</a>
 <a href="ru/handbook/">Handbook</a>
 <a href="ru/security.html">Безопасность</a>
 </nav>
@@ -84,17 +85,25 @@ footer a{color:#D58BD5}
 <div class="eyebrow">Операционная система на Rust</div>
 <h1>Небольшое ядро. Драйверы в отдельных процессах.</h1>
 <p class="lead">PlumOS написана с нуля: собственный ABI, форматы исполняемых файлов и пакетов, менеджер пакетов <code>ppm</code>, магазин и графический стек.</p>
-<div class="row"><a class="btn p" href="ru/status.html">Состояние проекта</a><a class="btn" href="ru/handbook/">Handbook</a></div>
+<a class="btn" href="ru/download.html">Скачать</a>
 <div class="pill"><s></s>Официальных выпусков пока нет · снимок 0.1.0-dev.1</div>
 </div>
-<div class="term">
-<div class="term-bar"><i></i><i></i><i></i><span>Вызов ядра · x86_64</span></div>
-<pre><span class="c">; номер вызова в rax, аргументы в rdi rsi rdx r10 r8 r9</span>
-rax = 2          <span class="c">; open</span>
-rdi = <span class="a">path</span>
-syscall
-<span class="c">; rax &lt; 0 это код ошибки, например -2 (нет файла)</span></pre>
-<p class="term-note">259 системных вызовов, ABI 1.0.0. <a href="ru/handbook/reference/abi.html">Описание ABI</a>.</p>
+<div class="win">
+<div class="win-bar"><span>plumos · server · QEMU x86_64</span><span class="win-ctl" aria-hidden="true"><i class="dia"></i><i class="hex">&#xE001;</i><i class="x">&#xE002;</i></span></div>
+<pre id="term" aria-label="Вывод ядра при загрузке образа server в QEMU"><span class="c">[boot] nano: boot::init ok</span>
+<span class="c">[boot] pmm: managing 477 MiB of 477 MiB usable</span>
+<span class="c">[boot] vmm: phys-map ok</span>
+<span class="c">[boot] vmm: heap-map ok</span>
+<span class="c">[boot] limits: 128 processes, 256 tasks</span>
+<span class="c">[boot/acpi] ok cpus=1</span>
+<span class="c">[HAL/input] backend selected: ps/2 (driven by ps2d)</span>
+<span class="c">[net] interface attached (DHCP deferred to netmgrd)</span>
+<span class="c">[dhcp] discover</span>
+<span class="c">[dhcp] bound</span>
+<span class="g">[netmgrd] user stack: dhcp ok ip=10.0.2.15</span>
+Welcome to PlumOS
+<span class="a">root@plum-machine</span>:/home# <span class="cur"></span></pre>
+<p class="win-note">Вывод ядра при загрузке образа server в QEMU, сокращён.</p>
 </div>
 </section>
 
@@ -109,19 +118,29 @@ syscall
 </section>
 
 <section class="sec" aria-labelledby="h-status">
-<div><div class="eyebrow">Состояние на 14 декабря 2026</div><h2 id="h-status">К первой версии система пока не готова</h2><p>Цель 0.1: консольный профиль server на x86_64. Вот что проверено и что осталось.</p></div>
+<div><div class="eyebrow">Состояние на 14 декабря 2026</div><h2 id="h-status">К первой версии система пока не готова</h2><p>Цель 0.1: консольный профиль server на x86_64.</p></div>
 <div class="two">
 <div class="card"><h3>Проверено в QEMU</h3><div class="chips"><span class="chip ok">загрузка и вход</span><span class="chip ok">обрыв питания</span><span class="chip ok">установка с ISO</span><span class="chip ok">обновление A/B</span><span class="chip ok">Recovery</span><span class="chip ok">права пользователей</span><span class="chip ok">сеть и ppm</span><span class="chip ok">рабочий стол</span></div></div>
 <div class="card"><h3>Запланировано и не сделано</h3><div class="chips"><span class="chip no">физическое оборудование</span><span class="chip no">длительное тестирование</span><span class="chip no">выпускная подпись</span><span class="chip no">шифрование диска</span><span class="chip no">полный набор команд</span></div></div>
 </div>
 </section>
 
-<section class="two">
-<div class="card"><div class="eyebrow">Release Notes</div><div class="big">0.1.0-dev.1 · снимок</div><p>Выпуском не считается. Нумерация по SemVer: 0.N.P, переход к 1.0 после проверки на физическом оборудовании.</p><a class="more" href="ru/release-notes.html">Читать заметки</a></div>
-<div class="card"><div class="eyebrow">Безопасность</div><div class="big">Сообщить об уязвимости</div><p>Приватно, через GitHub «Report a vulnerability». Ответим в течение 7 дней.</p><a class="more" href="ru/security.html">Политика безопасности</a></div>
-</section>
-
-<footer><span>Desert Lands Studio. Документация под CC BY 4.0, код сайта под MIT.</span><span>Исходный код PlumOS пока закрыт. <a href="en/">English</a></span></footer>
+<footer><span>Desert Lands Studio. Документация под CC BY 4.0, код сайта под MIT.</span><span>Исходный код PlumOS пока закрыт.</span></footer>
 </main>
+<script>
+(function(){
+  var pre=document.getElementById("term");
+  if(!pre||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)||!window.requestAnimationFrame){return;}
+  var lines=pre.innerHTML.split("\n");
+  var cur=lines.pop();                       // last line holds the prompt and the cursor
+  pre.innerHTML="";
+  var i=0;
+  function next(){
+    if(i<lines.length){ pre.insertAdjacentHTML("beforeend",lines[i]+"\n"); i++; setTimeout(next,i<2?500:(i<9?170:420)); }
+    else { pre.insertAdjacentHTML("beforeend",cur); }
+  }
+  setTimeout(next,400);
+})();
+</script>
 </body>
 </html>
