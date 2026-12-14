@@ -9,52 +9,119 @@
 @font-face{font-family:Rubik;src:url("ru/fonts/Rubik.ttf") format("truetype");font-weight:300 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("ru/fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800;font-display:swap}
 *{box-sizing:border-box;box-shadow:none}
-body{margin:0;background:#0A0A0A;color:#F5F5F5;font:16px/1.6 Rubik,system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0A0A0A;color:#F5F5F5;font:16px/1.5 Rubik,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid #D58BD5;outline-offset:2px}
-main{max-width:1000px;margin:0 auto;padding:20px 24px 64px;display:flex;flex-direction:column;gap:72px}
-header{display:flex;align-items:center;gap:10px}
+code{font-family:"JetBrains Mono",monospace;font-size:.9em;color:#F5F5F5}
+main{max-width:1200px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-direction:column;gap:96px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;background:#161616;border-radius:999px;padding:6px 18px 6px 6px;min-height:44px}
 .logo i{width:32px;height:32px;border-radius:999px;background:#660066;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600}
 .logo b{font-weight:600;font-size:18px}
+.caps{display:flex;flex-wrap:wrap;gap:6px;background:#161616;border-radius:999px;padding:4px}
+.caps a,.caps span{padding:0 18px;min-height:44px;display:flex;align-items:center;border-radius:999px;color:#C8C8C8}
+.caps a:hover{background:#2E2E2E}
+.caps .on{background:#660066;color:#fff;font-weight:500}
 .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#D58BD5;font-weight:500}
-h1{margin:12px 0 20px;font-size:clamp(36px,7vw,60px);line-height:1.08;letter-spacing:-.03em;font-weight:600}
-p{margin:0;color:#C8C8C8;font-size:19px;max-width:36em}
-code{font-family:"JetBrains Mono",monospace;font-size:.9em;color:#F5F5F5}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;font-weight:500}
-.p{background:#660066;color:#fff}.p:hover{filter:brightness(1.2)}
-.t{background:#2E2E2E}.t:hover{background:#3D3D3D}
-.pill{display:inline-flex;align-items:center;gap:8px;margin-top:28px;background:#161616;border-radius:999px;padding:8px 16px;font-size:14px;color:#C8C8C8}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero-text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px}
+h1{margin:0;font-size:clamp(38px,5.2vw,64px);line-height:1.05;letter-spacing:-.03em;font-weight:600}
+.lead{margin:0;font-size:20px;color:#C8C8C8;max-width:34em}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:500;background:#2E2E2E}
+.btn:hover{background:#3D3D3D}
+.btn.p{background:#660066;color:#fff}.btn.p:hover{background:#7a007a}
+.pill{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:#161616;border-radius:999px;padding:8px 16px;font-size:14px;color:#C8C8C8}
 .pill s{width:8px;height:8px;border-radius:99px;background:#E6A23C}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.card{background:#161616;border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
-.card span{font-family:"JetBrains Mono",monospace;font-size:13px;color:#D58BD5}
-.card b{font-size:18px;font-weight:600}
-.card div{color:#C8C8C8;font-size:15px}
-footer{border-top:1px solid #2E2E2E;padding-top:20px;color:#A8A8A8;font-size:14px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+.term{flex:1 1 440px;min-width:0;background:#161616;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.term-bar{display:flex;align-items:center;gap:8px;padding:0 4px;color:#A8A8A8;font-size:13px}
+.term-bar i{width:10px;height:10px;border-radius:99px;background:#3D3D3D}
+.term-bar span{margin-left:8px}
+.term pre{margin:0;background:#0A0A0A;border-radius:4px;padding:16px;font:13px/1.7 "JetBrains Mono",monospace;color:#D8D8D8;overflow-x:auto}
+.term .c{color:#8A8A8A}.term .a{color:#D58BD5}
+.term-note{margin:0;padding:0 4px;font-size:14px;color:#A8A8A8}
+.term-note a{color:#D58BD5}
+.sec{display:flex;flex-direction:column;gap:32px}
+.sec>div>h2{margin:8px 0 0;font-size:36px;letter-spacing:-.02em;font-weight:600}
+.sec>div>p{margin:8px 0 0;color:#C8C8C8;max-width:40em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tile{background:#161616;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.tile:hover{background:#1C1C1C}
+.tile span{font-family:"JetBrains Mono",monospace;color:#D58BD5;font-size:14px}
+.tile b{font-size:20px;font-weight:600}
+.tile div{color:#C8C8C8}
+.two{display:flex;flex-wrap:wrap;gap:12px}
+.card{flex:1 1 360px;min-width:0;background:#161616;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card h3{margin:0;font-size:18px;font-weight:600}
+.card .big{font-size:24px;font-weight:600}
+.card p{margin:0;color:#C8C8C8}
+.card .more{color:#D58BD5;font-weight:500;min-height:44px;display:flex;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:999px;padding:4px 14px;font-size:14px}
+.ok{background:#1E3A28;color:#8FE0A8}.no{background:#3A2A12;color:#F0C27A}
+footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:#A8A8A8;font-size:14px;border-top:1px solid #2E2E2E;padding-top:24px}
+footer a{color:#D58BD5}
+@media(max-width:560px){.sec>div>h2{font-size:28px}.caps{border-radius:24px}}
 </style>
 </head>
 <body>
 <main>
-<header><a class="logo" href="./"><i>P</i><b>PlumOS</b></a></header>
-<section>
-<div class="eyebrow">Операционная система на Rust · An operating system in Rust</div>
+
+<header>
+<a class="logo" href="./"><i>P</i><b>PlumOS</b></a>
+<nav class="caps" aria-label="Основная">
+<a href="ru/status.html">Состояние</a>
+<a href="ru/release-notes.html">Release Notes</a>
+<a href="ru/handbook/">Handbook</a>
+<a href="ru/security.html">Безопасность</a>
+</nav>
+<div class="caps" role="group" aria-label="Язык"><span class="on">RU</span><a href="en/">EN</a></div>
+</header>
+
+<section class="hero">
+<div class="hero-text">
+<div class="eyebrow">Операционная система на Rust</div>
 <h1>Небольшое ядро. Драйверы в отдельных процессах.</h1>
-<p>Собственный ABI, форматы исполняемых файлов и пакетов, менеджер пакетов <code>ppm</code>. Документация, заметки о выпусках и состояние проекта.</p>
-<div class="row">
-<a class="btn p" href="ru/">Русский</a>
-<a class="btn t" href="en/">English</a>
+<p class="lead">PlumOS написана с нуля: собственный ABI, форматы исполняемых файлов и пакетов, менеджер пакетов <code>ppm</code>, магазин и графический стек.</p>
+<div class="row"><a class="btn p" href="ru/status.html">Состояние проекта</a><a class="btn" href="ru/handbook/">Handbook</a></div>
+<div class="pill"><s></s>Официальных выпусков пока нет · снимок 0.1.0-dev.1</div>
 </div>
-<div class="pill"><s></s>Официальных выпусков пока нет · снимок 0.1.0-dev.1 · no official releases yet</div>
+<div class="term">
+<div class="term-bar"><i></i><i></i><i></i><span>Вызов ядра · x86_64</span></div>
+<pre><span class="c">; номер вызова в rax, аргументы в rdi rsi rdx r10 r8 r9</span>
+rax = 2          <span class="c">; open</span>
+rdi = <span class="a">path</span>
+syscall
+<span class="c">; rax &lt; 0 это код ошибки, например -2 (нет файла)</span></pre>
+<p class="term-note">259 системных вызовов, ABI 1.0.0. <a href="ru/handbook/reference/abi.html">Описание ABI</a>.</p>
+</div>
 </section>
-<section class="grid" aria-label="Разделы">
-<a class="card" href="ru/status.html"><span>01</span><b>Состояние проекта</b><div>Что проверено и что ещё нет.</div></a>
-<a class="card" href="ru/release-notes.html"><span>02</span><b>Release Notes</b><div>Изменения и известные проблемы.</div></a>
-<a class="card" href="ru/hardware.html"><span>03</span><b>Hardware Notes</b><div>На каком оборудовании проверено.</div></a>
-<a class="card" href="ru/handbook/"><span>04</span><b>Handbook</b><div>Справочник для разработчиков.</div></a>
+
+<section class="sec" aria-labelledby="h-how">
+<div><div class="eyebrow">Как устроена</div><h2 id="h-how">Четыре решения, на которых всё держится</h2></div>
+<div class="tiles">
+<div class="tile"><span>01</span><b>Гибридное ядро</b><div>Малое ядро. Всё, что можно, вынесено в службы и драйверы вне ядра.</div></div>
+<div class="tile"><span>02</span><b>Драйверы-процессы</b><div>Драйверы работают в отдельных процессах. Сбой драйвера не должен приводить к отказу всей системы. Доступ к ресурсам контролируется правами.</div></div>
+<div class="tile"><span>03</span><b>Свой ABI</b><div>Собственный ABI с 259 системными вызовами. Спецификация описывает интерфейсы PlumOS и числа, заимствованные у FreeBSD и Linux.</div></div>
+<div class="tile"><span>04</span><b>Проверка подписей</b><div>Ядро определяет уровень доверия по подписи. Неподписанный код запускается только в песочнице. Пакеты ставит <code>ppm</code>.</div></div>
+</div>
 </section>
-<footer><span>Desert Lands Studio. Документация CC BY 4.0, код сайта MIT.</span><span>Исходный код PlumOS пока закрыт.</span></footer>
+
+<section class="sec" aria-labelledby="h-status">
+<div><div class="eyebrow">Состояние на 14 декабря 2026</div><h2 id="h-status">К первой версии система пока не готова</h2><p>Цель 0.1: консольный профиль server на x86_64. Вот что проверено и что осталось.</p></div>
+<div class="two">
+<div class="card"><h3>Проверено в QEMU</h3><div class="chips"><span class="chip ok">загрузка и вход</span><span class="chip ok">обрыв питания</span><span class="chip ok">установка с ISO</span><span class="chip ok">обновление A/B</span><span class="chip ok">Recovery</span><span class="chip ok">права пользователей</span><span class="chip ok">сеть и ppm</span><span class="chip ok">рабочий стол</span></div></div>
+<div class="card"><h3>Запланировано и не сделано</h3><div class="chips"><span class="chip no">физическое оборудование</span><span class="chip no">длительное тестирование</span><span class="chip no">выпускная подпись</span><span class="chip no">шифрование диска</span><span class="chip no">полный набор команд</span></div></div>
+</div>
+</section>
+
+<section class="two">
+<div class="card"><div class="eyebrow">Release Notes</div><div class="big">0.1.0-dev.1 · снимок</div><p>Выпуском не считается. Нумерация по SemVer: 0.N.P, переход к 1.0 после проверки на физическом оборудовании.</p><a class="more" href="ru/release-notes.html">Читать заметки</a></div>
+<div class="card"><div class="eyebrow">Безопасность</div><div class="big">Сообщить об уязвимости</div><p>Приватно, через GitHub «Report a vulnerability». Ответим в течение 7 дней.</p><a class="more" href="ru/security.html">Политика безопасности</a></div>
+</section>
+
+<footer><span>Desert Lands Studio. Документация под CC BY 4.0, код сайта под MIT.</span><span>Исходный код PlumOS пока закрыт. <a href="en/">English</a></span></footer>
 </main>
 </body>
 </html>
