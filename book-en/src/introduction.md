@@ -1,7 +1,7 @@
 # About PlumOS
 
-PlumOS is an operating system we are writing from scratch in Rust. The kernel is a small hybrid one, with drivers
-running as separate user-space processes. The system has its own ABI, its own executable and package formats, the `ppm`
+PlumOS is an operating system we are writing from scratch in Rust. The kernel is hybrid: drivers
+run as separate user-space processes. The system has its own ABI, its own executable and package formats, the `ppm`
 package manager, an app store and a graphics stack.
 
 The project is built by Desert Lands Studio. The source code is closed for now: this site publishes documentation,
