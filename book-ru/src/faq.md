@@ -69,6 +69,4 @@ CC BY 4.0: можно копировать и менять с указанием
 
 ## Как связаться?
 
-По общим вопросам пишите на [desertlandsstudio@gmail.com](mailto:desertlandsstudio@gmail.com). Об уязвимостях по инструкции на странице
-[«Безопасность»](security.md). Об ошибках на сайте и в документации можно сообщить через репозиторий
-[plumos-website](https://github.com/Desert-Lands-Studio/plumos-website/issues) на GitHub.
+Все способы связи и сообщения об ошибках на странице [«Поддержка»](support.md).

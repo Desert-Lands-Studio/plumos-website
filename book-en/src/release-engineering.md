@@ -19,5 +19,5 @@ The process the project is going to follow. There have been no official releases
 
 ## Checks
 
-Every push runs CI checks, including a scan for private keys. Changes to the kernel, boot loader and drivers are
-tested by running them in QEMU.
+Automatically on every push: CI checks, including a scan for private keys. By hand: a run in QEMU after changes to
+the kernel, boot loader and drivers. These runs are not part of CI yet.

@@ -34,9 +34,13 @@ by the calendar. Details for each item are in [Project status](status.md), known
 <div class="rm-head"><span class="rm-ver">0.1.0</span><span class="rm-title">First version: console <code>server</code>, x86_64</span><span class="rm-tag">Partly implemented</span></div>
 <p>Green is checked in QEMU. What is left for the release is shown in amber.</p>
 <ul class="rm-chips">
-<li class="ok">boot and login</li><li class="ok">data after power loss</li><li class="ok">install from ISO to disk</li><li class="ok">A/B update</li><li class="ok">Recovery</li><li class="ok">user permissions</li><li class="ok">shell scripts</li><li class="ok">network and <code>ppm</code></li><li class="ok">desktop in QEMU</li>
+<li class="ok">boot and login</li><li class="ok">data after power loss</li><li class="ok">install from ISO to disk</li><li class="ok">A/B update</li><li class="ok">Recovery</li><li class="ok">user permissions</li><li class="ok">shell scripts</li><li class="ok">network and <code>ppm</code></li>
 <li class="no">release build and signing</li><li class="no">checks on physical hardware</li><li class="no">hours of running under load</li><li class="no">a full set of commands</li>
 </ul>
+</li>
+<li>
+<div class="rm-head"><span class="rm-ver">outside 0.1</span><span class="rm-title">Extra progress</span><span class="rm-tag">Experimental</span></div>
+<p>The desktop is not part of the goal of the first version. The Desktop profile image already boots to the desktop in QEMU.</p>
 </li>
 <li>
 <div class="rm-head"><span class="rm-ver">after 0.1</span><span class="rm-title">Recovery protection</span><span class="rm-tag">Planned</span></div>

@@ -33,9 +33,13 @@
 <div class="rm-head"><span class="rm-ver">0.1.0</span><span class="rm-title">Первая версия: консоль <code>server</code>, x86_64</span><span class="rm-tag">Частично реализовано</span></div>
 <p>Зелёное проверено в QEMU. Для выпуска остаётся то, что выделено жёлтым.</p>
 <ul class="rm-chips">
-<li class="ok">загрузка и вход</li><li class="ok">данные после обрыва питания</li><li class="ok">установка с ISO на диск</li><li class="ok">обновление A/B</li><li class="ok">Recovery</li><li class="ok">права пользователей</li><li class="ok">скрипты оболочки</li><li class="ok">сеть и <code>ppm</code></li><li class="ok">рабочий стол в QEMU</li>
+<li class="ok">загрузка и вход</li><li class="ok">данные после обрыва питания</li><li class="ok">установка с ISO на диск</li><li class="ok">обновление A/B</li><li class="ok">Recovery</li><li class="ok">права пользователей</li><li class="ok">скрипты оболочки</li><li class="ok">сеть и <code>ppm</code></li>
 <li class="no">релизная сборка и подпись</li><li class="no">проверка на физическом оборудовании</li><li class="no">работа под нагрузкой часами</li><li class="no">полный набор команд</li>
 </ul>
+</li>
+<li>
+<div class="rm-head"><span class="rm-ver">вне 0.1</span><span class="rm-title">Дополнительный прогресс</span><span class="rm-tag">Экспериментальное</span></div>
+<p>Рабочий стол не входит в цель первой версии. Образ профиля Desktop уже загружается в QEMU до рабочего стола.</p>
 </li>
 <li>
 <div class="rm-head"><span class="rm-ver">после 0.1</span><span class="rm-title">Защита Recovery</span><span class="rm-tag">Запланировано</span></div>

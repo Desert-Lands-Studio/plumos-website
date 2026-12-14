@@ -76,8 +76,8 @@ may be out of date.
   code runs only in a sandbox.
 - Process rights (`CAP_*`) are granted explicitly from the signature and the manifest, not by a path name. There are
   `pledge` and `unveil`.
-- Applications from `/Apps` and installed third-party ones run in a sandbox without network and system rights, and
-  child processes inherit the limits. Starting a program is allowed only from trusted directories.
+- Every program that is not part of the system runs in a sandbox without system rights. The network is available
+  only if the program declares it in its manifest and it is allowed. Child processes inherit the limits. Starting a program is allowed only from trusted directories.
 - Boot: a signed manifest, protection against rolling back to an old version, A/B slots and Recovery.
 
 What is missing: disk encryption, an IOMMU, an independent audit. More on the [Security](security.md) page.

@@ -43,5 +43,5 @@ and carries no promises, "Planned" has not started. The table reflects 14 Decemb
 
 ## How it is checked
 
-Checks run on every change in all project repositories. Image builds and QEMU tests are still run by hand and have
-yet to move into automated checks.
+- Automatically on every change: a CI build in most repositories and a private-key scan in all of them.
+- By hand: building the image and the QEMU tests. They still have to move into the automatic checks.

@@ -1,34 +1,42 @@
 # Summary
 
-[About](introduction.md)
+# About
 
-# System
-
+- [Introduction](introduction.md)
 - [Features](features.md)
 - [Architecture](architecture.md)
-- [Project status](status.md)
-- [Roadmap](roadmap.md)
+- [Security](security.md)
 
-# Releases
+# Get PlumOS
 
 - [Download](download.md)
-- [Release Notes](release-notes.md)
-- [Release engineering](release-engineering.md)
-- [Development changelog](changelog.md)
 - [Hardware Notes](hardware.md)
+- [Known issues](known-issues.md)
 
 # Documentation
 
 - [Handbook](handbook/README.md)
   - [Reference: PlumOS ABI](handbook/reference/abi.md)
+- [SDK](sdk.md)
 - [FAQ](faq.md)
+
+# Development
+
+- [Project status](status.md)
+- [Roadmap](roadmap.md)
+- [Release Notes](release-notes.md)
+- [Development changelog](changelog.md)
+- [Release engineering](release-engineering.md)
 - [For developers](developers.md)
-  - [SDK](sdk.md)
 
 # Support
 
 - [Support](support.md)
 - [Contact us](contact.md)
 - [Report a bug](bugs.md)
-- [Security](security.md)
+- [Security advisories](advisories.md)
+
+# The project
+
+- [Licenses](licenses.md)
 - [Privacy](privacy.md)

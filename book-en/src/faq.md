@@ -71,6 +71,4 @@ CC BY 4.0: you may copy and change it with credit to the author. The name and th
 
 ## How do I get in touch?
 
-For general questions write to [desertlandsstudio@gmail.com](mailto:desertlandsstudio@gmail.com). Report vulnerabilities as described on the
-[Security](security.md) page. Mistakes on the site and in the documentation can be reported through the
-[plumos-website](https://github.com/Desert-Lands-Studio/plumos-website/issues) repository on GitHub.
+All ways to get in touch and report problems are on the [Support](support.md) page.

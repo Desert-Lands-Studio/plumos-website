@@ -16,5 +16,5 @@ There are no official releases and no images to download yet. This page will fil
 ## Now
 
 - Current state: development snapshot `0.1.0-dev.1`, not a release. See [Project status](status.md).
-- Minimum memory of the console system: from 128 MiB (verified in QEMU).
+- Booting the console system was checked in QEMU with 128 MiB of memory. Official minimum requirements are not defined yet.
 - The source code is closed; you cannot build the system yourself.
