@@ -1,0 +1,25 @@
+Documentation text (everything under book-ru/src and book-en/src, including the
+Handbook pages copied from the plumdocs repository) is licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt the text for any purpose, including commercially,
+if you give appropriate credit ("Desert Lands Studio, PlumOS documentation"),
+link to the licence and say whether you made changes.
+
+The names PlumOS, Plum and the project logos are not covered by this licence.
+Site code (scripts, workflow, book configuration) is under the MIT licence, see LICENSE.
+
+---
+
+Текст документации (всё в book-ru/src и book-en/src, включая страницы Handbook,
+скопированные из репозитория plumdocs) распространяется на условиях лицензии
+Creative Commons «Attribution 4.0 International» (CC BY 4.0).
+Полный текст: https://creativecommons.org/licenses/by/4.0/legalcode.ru
+
+Можно копировать и изменять текст в любых целях, в том числе коммерческих, с указанием
+авторства («Desert Lands Studio, документация PlumOS»), ссылкой на лицензию и пометкой
+об изменениях. Названия PlumOS, Plum и логотипы лицензией не охватываются.
+Код сайта (скрипты, workflow, настройки книги) под лицензией MIT, см. LICENSE.

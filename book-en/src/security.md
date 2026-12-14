@@ -1,0 +1,20 @@
+# Security
+
+Report vulnerabilities privately: on GitHub, use "Report a vulnerability" in the relevant repository. Do not open
+public issues for this.
+
+We reply within 7 days. Until there are releases, the `main` branch is supported; after the first release, the latest
+`release/0.N` branch is.
+
+## What is protected
+
+- only signed programs are run; the kernel will not run files changed after signing;
+- process rights are granted explicitly, per object, not by path name;
+- drivers run as separate processes, a driver crash does not bring down the kernel;
+- every change in the repositories is checked for private keys.
+
+## What is not there yet
+
+- disk encryption: a disk can be read from install media;
+- testing on real hardware;
+- an independent audit.
