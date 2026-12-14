@@ -245,3 +245,16 @@ table th { text-align: start; }
 .plum-home:hover { background: var(--theme-hover); color: var(--icons-hover); text-decoration: none; }
 .plum-home svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 640px) { .plum-home { width: 2.8rem; justify-content: center; padding: 0; margin-inline-start: 4px; } .plum-home span { display: none; } }
+
+/* contact form (contact.md) */
+.plum-form { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+.plum-form .pf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.plum-form label { display: flex; flex-direction: column; gap: 4px; font-size: 1.3rem; color: var(--sidebar-fg); }
+.plum-form input, .plum-form select, .plum-form textarea { box-sizing: border-box; width: 100%; padding: 8px 12px; font: inherit; font-size: 1.4rem; color: var(--fg); background: var(--sidebar-bg); border: 1px solid var(--sidebar-spacer); border-radius: var(--plum-radius); }
+.plum-form textarea { resize: vertical; min-height: 12rem; }
+.plum-form input:focus-visible, .plum-form select:focus-visible, .plum-form textarea:focus-visible { outline: 2px solid var(--links); outline-offset: 1px; }
+.plum-form .pf-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.plum-form button { padding: 0 16px; height: 3.2rem; font: inherit; font-size: 1.3rem; font-weight: 500; cursor: pointer; color: #fff; background: #660066; border: 0; border-radius: 999px; }
+.plum-form button.alt { color: var(--fg); background: var(--sidebar-bg); }
+.plum-form .pf-note { margin: 0; min-height: 1.5em; font-size: 1.3rem; color: var(--sidebar-fg); }
+@media (max-width: 640px) { .plum-form .pf-row { grid-template-columns: 1fr; } }

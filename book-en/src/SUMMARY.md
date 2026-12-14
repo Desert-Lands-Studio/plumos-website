@@ -26,6 +26,8 @@
 
 # Support
 
+- [Support](support.md)
+- [Contact us](contact.md)
 - [Report a bug](bugs.md)
 - [Security](security.md)
 - [Privacy](privacy.md)

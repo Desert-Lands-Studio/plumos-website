@@ -109,6 +109,30 @@ try {
     a.onclick = function () { try { localStorage.setItem("plum-lang", parts.lang); } catch (e) {} };
   }
 
+  // contact form: nothing is sent by the site, the visitor's own mail program (or Gmail) gets a filled-in draft
+  document.addEventListener("submit", function (ev) {
+    var f = ev.target;
+    if (!f.classList || !f.classList.contains("plum-form")) { return; }
+    ev.preventDefault();
+    var v = function (n) { return f.elements[n].value.trim(); };
+    var to = f.getAttribute("data-to"), note = f.querySelector(".pf-note");
+    var subject = "PlumOS: " + v("topic");
+    var body = v("message") + "\n\n" + v("name") + "\n" + v("from");
+    var how = ev.submitter ? ev.submitter.value : "mail";
+    var enc = encodeURIComponent;
+    if (how === "copy") {
+      navigator.clipboard.writeText(subject + "\n\n" + body).then(function () { note.textContent = f.getAttribute("data-copied"); });
+    } else if (how === "gmail") {
+      window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(to) + "&su=" + enc(subject) + "&body=" + enc(body), "_blank", "noopener");
+    } else {
+      location.href = "mailto:" + to + "?subject=" + enc(subject) + "&body=" + enc(body);
+    }
+  });
+  // typing in the form must not trigger the book's keyboard shortcuts (arrows change the page, "s" opens search)
+  document.addEventListener("keydown", function (ev) {
+    if (ev.target.closest && ev.target.closest(".plum-form")) { ev.stopPropagation(); }
+  }, true);
+
   function render() {
     var parts = split(location.pathname);
     var bar = document.querySelector(".right-buttons");

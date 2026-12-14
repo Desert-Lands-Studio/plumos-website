@@ -10,6 +10,8 @@ Last changed: 2026-12-14.
 
 ## E-mail
 
+The contact form sends nothing to a server: it opens a draft in your own mail. "Open in Gmail" passes that text to Google only when you press it.
+
 If you write to [desertlandsstudio@gmail.com](mailto:desertlandsstudio@gmail.com), we receive your address and what you sent, and use it only to answer. The mailbox is on Gmail.
 To have a message deleted, ask in a reply.
 
