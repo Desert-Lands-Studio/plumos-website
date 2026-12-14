@@ -7,5 +7,6 @@ src = "src"
 default-theme = "coal"
 preferred-dark-theme = "coal"
 additional-css = ["css/plum.css"]
+additional-js = ["js/lang.js"]
 git-repository-url = "https://github.com/Desert-Lands-Studio/plumos-website"
 site-url = "/plumos-website/en/"

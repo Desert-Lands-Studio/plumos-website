@@ -16,7 +16,7 @@ mdBook, published on GitHub Pages. This repository is public; the PlumOS source 
 | `site-root/index.html` | выбор языка |
 | `docs-whitelist.txt` | какие страницы берём из `plumdocs` |
 | `scripts/sync-docs.sh` | копирует страницы из белого списка в `book-ru/src` |
-| `theme/`, `scripts/sync-theme.sh` | тема mdBook (цвета и шрифты Frame-UI) и её копии в книгах |
+| `theme/`, `scripts/sync-theme.sh` | тема mdBook (цвета, шрифты Frame-UI, переключатель языка) и её копии в книгах |
 | `.github/workflows/pages.yml` | сборка, проверка на утечки, публикация |
 
 ## Правила

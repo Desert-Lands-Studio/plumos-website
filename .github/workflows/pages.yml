@@ -22,8 +22,12 @@ jobs:
         run: |
           for b in book-ru book-en; do
             cmp theme/plum.css $b/css/plum.css
+            cmp theme/lang.js $b/js/lang.js
             cmp theme/fonts/Rubik.ttf $b/src/fonts/Rubik.ttf
           done
+      - name: Language switch logic
+        run: |
+          node -e 'const {split,target}=require("./theme/lang.js");const s=split("/x/ru/a/b.html");if(target(s,"en")!=="/x/en/a/b.html")process.exit(1)'
       - name: Build
         run: |
           mkdir -p _site
