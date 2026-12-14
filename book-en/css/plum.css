@@ -130,3 +130,9 @@ blockquote { border-radius: var(--plum-radius); border-inline-start: 4px solid v
 .right-buttons { display: flex; align-items: center; flex-wrap: nowrap; }
 .left-buttons { flex-wrap: nowrap; }
 .content h1, .content h2, .content h3 { font-weight: 600; letter-spacing: -0.02em; }
+
+/* theme picker: only Auto, Light and Dark (Rust, Navy and Ayu looked the same as Light and Coal) */
+.theme-popup li:has(> #rust), .theme-popup li:has(> #navy), .theme-popup li:has(> #ayu) { display: none; }
+.theme-popup #rust, .theme-popup #navy, .theme-popup #ayu { display: none; }
+.theme-popup .theme { border-radius: 4px; }
+.theme-popup .theme:focus-visible { outline: 2px solid var(--links); outline-offset: -2px; }

@@ -1,3 +1,12 @@
+// A saved Rust/Navy/Ayu choice maps to Light/Coal, the picker only offers two themes now.
+try {
+  var saved = localStorage.getItem("mdbook-theme"), map = { rust: "light", navy: "coal", ayu: "coal" };
+  if (saved && map[saved]) {
+    localStorage.setItem("mdbook-theme", map[saved]);
+    document.documentElement.classList.remove(saved);
+    document.documentElement.classList.add(map[saved]);
+  }
+} catch (e) { /* storage unavailable */ }
 // Language switch in the top bar. The text changes in place: the other language's page is fetched and swapped into
 // the current one, the address is updated with the History API, the layout, theme and scroll position stay.
 // Anything unexpected falls back to an ordinary page load, so the worst case is a normal link.
