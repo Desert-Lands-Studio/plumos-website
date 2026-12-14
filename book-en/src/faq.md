@@ -1,12 +1,12 @@
 # Frequently asked questions
 
-## Is this Linux or FreeBSD?
+## Is this a fork of another system?
 
 No. PlumOS has its own kernel, its own system call interface (ABI) and its own executable and package formats. Only
-single values were taken from BSD and Linux: error codes, `open` flags, some signal numbers. Details are in the
+single values were taken from BSD: error codes, `open` flags. Details are in the
 [ABI reference](handbook/reference/abi.md).
 
-## Do Linux and FreeBSD programs run?
+## Do programs of other systems run?
 
 No, that is not implemented. A program has to be ported from source. Compatibility layers are in the ABI plans, but
 there are no dates.
@@ -34,7 +34,7 @@ The aim is a system that is light, collects no telemetry, and takes the best fro
 
 - the stability and tidy look of macOS;
 - the everyday convenience of Windows;
-- the flexibility and range of uses of Linux.
+- flexibility and a wide range of uses.
 
 What this rests on: the kernel is hybrid. It is not a pure microkernel, but everything that can be moved out of the
 kernel runs as separate processes: drivers, the file system, the network. A driver failure should stop one process, not

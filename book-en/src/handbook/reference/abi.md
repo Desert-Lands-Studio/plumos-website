@@ -7,9 +7,9 @@ compatible with other systems is in abi.md.
 
 ## In short
 
-- PlumOS has **its own kernel interface**: its own system call numbers, structures and rights. It is not FreeBSD and not Linux.
-- Only single values were taken from BSD and Linux where that cost nothing (error codes, `open` flags, some signal
-  numbers). FreeBSD and Linux binaries **do not run**.
+- PlumOS has **its own kernel interface**: its own system call numbers, structures and rights. It is not compatible with the interfaces of other systems.
+- Only single values were taken from BSD where that cost nothing (error codes, `open` flags). Binaries of other
+  systems **do not run**.
 - There are **259** system calls. Numbers never change and are never reused.
 - An ordinary program almost never calls them directly: there are layers above (see below).
 
@@ -23,11 +23,11 @@ compatible with other systems is in abi.md.
 | Driver ABI, version 1.2 | Separate specification (driver-abi.md) |
 | `fork` | Not implemented |
 | File `mmap` | Not implemented |
-| Running FreeBSD and Linux programs | Not implemented |
+| Running programs of other systems | Not implemented |
 
 The words in the table mean different things: "implemented" means it works in the kernel, "supported" means it is
 promised to stay, "compatible" means it runs other systems' programs. There is no program-level compatibility with
-FreeBSD or Linux.
+other systems.
 
 ## How a program enters the kernel
 
@@ -69,9 +69,9 @@ A driver must not call `plum-syscall` directly and bypass `driverkit`: that take
 | error codes | FreeBSD | `ENOENT`=2, `EAGAIN`=35, `EDEADLK`=11 |
 | `open` flags | FreeBSD | `O_CREAT`=0x200, `O_TRUNC`=0x400, `O_APPEND`=0x8 |
 | `SEEK_*`, `POLL*`, directory entry types (`DT_*`) | FreeBSD | |
-| signals `SIGUSR1`, `SIGCHLD`, `SIGCONT`, `SIGSTOP`, `SIGTSTP` | Linux (10, 17, 18, 19, 20) | the rest follow tradition |
-| `sockaddr_in`, `SOL_SOCKET` | Linux (`u16` family, value 1) | |
-| `MAP_ANON` | Linux (0x20) | |
+| signals `SIGUSR1`, `SIGCHLD`, `SIGCONT`, `SIGSTOP`, `SIGTSTP` | conventional values (10, 17, 18, 19, 20) | the rest follow tradition |
+| `sockaddr_in`, `SOL_SOCKET` | conventional values (`u16` family, value 1) | |
+| `MAP_ANON` | conventional value (0x20) | |
 
 If you port a program from FreeBSD and it expects `MAP_ANON=0x1000` or signal `SIGUSR1`=30, the numbers have to be
 adjusted. The rules for deciding what to change are written in `plum-abi/docs/ABI.md`, section "Deviations".
@@ -126,12 +126,12 @@ live under a trusted prefix (`/System`, `/Apps`, `/Data`).
 |---|---|
 | `fork` | `spawn` / `spawn_with_args`, `exec` |
 | file `mmap` | only anonymous private memory for now: read the file with `read` |
-| running FreeBSD and Linux programs | not supported; port the source |
+| running programs of other systems | not supported; port the source |
 | IPv6, sockets other than TCP/UDP | IPv4 only |
 | `futex` shared between processes | `futex_wake` wakes only its own process; between processes use channels or shared memory |
 | raw writes to an NVMe disk | read only (`disk_write` returns `-EROFS`) |
 
-The plans (a single descriptor table, asynchronous I/O, FreeBSD and Linux layers) are in native-abi.md.
+The plans (a single descriptor table, asynchronous I/O, compatibility layers) are in native-abi.md.
 
 ## What is promised about stability
 
