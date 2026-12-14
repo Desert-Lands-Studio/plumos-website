@@ -5,6 +5,15 @@
 
 ## Как предполагается выпускать версии
 
+<div class="gantt" role="img" aria-label="Этапы выпуска: сейчас идут снимки разработки, дальше заморозка, теги, сборка и выпуск 0.1.0">
+<div class="g-col dev now"><span class="g-phase">Разработка</span><i class="g-bar"></i><span class="g-label">Снимок</span></div>
+<div class="g-col prep"><span class="g-phase">Подготовка выпуска</span><i class="g-bar"></i><span class="g-label">Заморозка</span></div>
+<div class="g-col prep"><span class="g-phase">&nbsp;</span><i class="g-bar"></i><span class="g-label">Манифест и теги</span></div>
+<div class="g-col prep"><span class="g-phase">&nbsp;</span><i class="g-bar"></i><span class="g-label">Сборка и подпись</span></div>
+<div class="g-col rel"><span class="g-phase">Выпуск</span><i class="g-bar"></i><span class="g-label">0.1.0</span></div>
+</div>
+<p class="rm-note">Выделен этап, на котором проект сейчас. Номера системных вызовов на всех этапах не меняются.</p>
+
 <ol class="rm-steps">
 <li class="on"><b>Снимок</b><small>Тег <code>v0.1.0-dev.N</code> на всех репозиториях. Сейчас: <code>0.1.0-dev.1</code>.</small></li>
 <li><b>Заморозка</b><small><code>main</code> замораживается, когда закрыты обязательные пункты.</small></li>

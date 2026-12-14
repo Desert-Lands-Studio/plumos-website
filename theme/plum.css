@@ -261,3 +261,23 @@ table th { text-align: start; }
 
 .plum-home, .plum-home:link, .plum-home:visited, .plum-home:hover { text-decoration: none !important; }
 .plum-home span { text-decoration: none; }
+
+/* release stages bar (roadmap.md) */
+.gantt { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin: 32px 0 8px; text-align: center; font-size: 1.2rem; }
+.gantt .g-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.gantt .g-phase { align-self: flex-start; white-space: nowrap; font-size: 1.3rem; font-weight: 600; color: var(--sidebar-fg); }
+.gantt .g-bar { position: relative; width: 100%; height: 10px; background: #5a5a5a; border-radius: 2px; }
+.gantt .g-bar::after { content: ""; position: absolute; left: 50%; top: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #fff; }
+.gantt .prep .g-bar { background: #660066; }
+.gantt .prep .g-phase { color: var(--links); }
+.gantt .rel .g-bar { background: #2E9E5B; }
+.gantt .rel .g-phase { color: #4CBF7C; }
+.gantt .g-label { padding: 4px 8px; border-radius: 999px; line-height: 1.3; }
+.gantt .now .g-label { background: var(--fg); color: var(--bg); font-weight: 600; }
+@media (max-width: 640px) {
+  .gantt { grid-template-columns: 1fr; gap: 4px; text-align: start; }
+  .gantt .g-col { flex-direction: row; gap: 12px; }
+  .gantt .g-phase { display: none; }
+  .gantt .g-bar { width: 10px; height: 36px; flex: none; }
+  .gantt .g-bar::after { top: 16px; }
+}

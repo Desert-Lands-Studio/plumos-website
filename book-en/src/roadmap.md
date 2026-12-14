@@ -6,6 +6,15 @@ by the calendar. Details for each item are in [Project status](status.md), known
 
 ## How versions are meant to be released
 
+<div class="gantt" role="img" aria-label="Release stages: development snapshots now, then freeze, tags, build and release 0.1.0">
+<div class="g-col dev now"><span class="g-phase">Development</span><i class="g-bar"></i><span class="g-label">Snapshot</span></div>
+<div class="g-col prep"><span class="g-phase">Release preparation</span><i class="g-bar"></i><span class="g-label">Freeze</span></div>
+<div class="g-col prep"><span class="g-phase">&nbsp;</span><i class="g-bar"></i><span class="g-label">Manifest and tags</span></div>
+<div class="g-col prep"><span class="g-phase">&nbsp;</span><i class="g-bar"></i><span class="g-label">Build and sign</span></div>
+<div class="g-col rel"><span class="g-phase">Release</span><i class="g-bar"></i><span class="g-label">0.1.0</span></div>
+</div>
+<p class="rm-note">The highlighted stage is where the project is now. System call numbers do not change at any stage.</p>
+
 <ol class="rm-steps">
 <li class="on"><b>Snapshot</b><small>Tag <code>v0.1.0-dev.N</code> on all repositories. Now: <code>0.1.0-dev.1</code>.</small></li>
 <li><b>Freeze</b><small><code>main</code> is frozen once the required items are closed.</small></li>

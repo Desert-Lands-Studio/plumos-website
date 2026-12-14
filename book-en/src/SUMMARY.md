@@ -23,6 +23,7 @@
   - [Reference: PlumOS ABI](handbook/reference/abi.md)
 - [FAQ](faq.md)
 - [For developers](developers.md)
+  - [SDK](sdk.md)
 
 # Support
 
