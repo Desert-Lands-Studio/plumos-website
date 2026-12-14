@@ -237,3 +237,5 @@ table th { text-align: start; }
 
 /* part titles in the sidebar */
 .chapter li.part-title { margin: 16px 12px 4px; font-size: 1.1rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sidebar-fg); opacity: .6; }
+
+.content table .st { white-space: nowrap; margin-inline-start: 0; }
