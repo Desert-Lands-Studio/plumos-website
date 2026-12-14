@@ -12,13 +12,14 @@ DESC = {
     "en": "PlumOS: an operating system written in Rust. Documentation, release notes and project status.",
 }
 SKIP = {"print.html", "toc.html", "404.html"}
+SKIP_PREFIX = ("google",)   # search-engine ownership files stay untouched
 
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 today = datetime.date.today().isoformat()
 pages = {}
 for p in sorted(root.rglob("*.html")):
     rel = p.relative_to(root).as_posix()
-    if p.name in SKIP:
+    if p.name in SKIP or p.name.startswith(SKIP_PREFIX):
         continue
     pages[rel] = p
 
