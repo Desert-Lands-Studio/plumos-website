@@ -34,6 +34,7 @@ jobs:
           mdbook build book-ru -d "$PWD/_site/ru"
           mdbook build book-en -d "$PWD/_site/en"
           cp site-root/index.html _site/index.html
+          python3 scripts/seo.py _site
       - name: Check no private paths leaked
         run: |
           if grep -rIlE '/home/[a-z]|192\.168\.|PLUM_READ_TOKEN|github_pat_|BEGIN (OPENSSH|PRIVATE)' book-ru/src book-en/src site-root; then
