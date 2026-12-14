@@ -1,7 +1,8 @@
 # Security
 
-Report vulnerabilities privately: on GitHub, use "Report a vulnerability" in the relevant repository. Do not open
-public issues for this.
+Report vulnerabilities privately: write to [desertlandsstudio@gmail.com](mailto:desertlandsstudio@gmail.com) with the subject `security`.
+Do not publish the details.
+
 
 We reply within 7 days. Until there are releases, the `main` branch is supported; after the first release, the latest
 `release/0.N` branch is.

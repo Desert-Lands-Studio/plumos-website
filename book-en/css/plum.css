@@ -234,3 +234,6 @@ table th { text-align: start; }
 .layers .core{background:#660066;color:#fff}
 .layers .core span{color:#e7c9e7}
 .layers .door{justify-content:center;background:none;padding:4px 0;font-size:12px;color:var(--sidebar-fg);text-align:center;border-block:1px dashed var(--sidebar-spacer);border-radius:0}
+
+/* part titles in the sidebar */
+.chapter li.part-title { margin: 16px 12px 4px; font-size: 1.1rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sidebar-fg); opacity: .6; }
