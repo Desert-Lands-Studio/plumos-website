@@ -258,3 +258,6 @@ table th { text-align: start; }
 .plum-form button.alt { color: var(--fg); background: var(--sidebar-bg); }
 .plum-form .pf-note { margin: 0; min-height: 1.5em; font-size: 1.3rem; color: var(--sidebar-fg); }
 @media (max-width: 640px) { .plum-form .pf-row { grid-template-columns: 1fr; } }
+
+.plum-home, .plum-home:link, .plum-home:visited, .plum-home:hover { text-decoration: none !important; }
+.plum-home span { text-decoration: none; }
