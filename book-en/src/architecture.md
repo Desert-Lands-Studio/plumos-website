@@ -28,6 +28,14 @@ microkernel. Each part of the system has three possible places:
 3. **A service in user space**: the default for new code. The file system and the network stack run as services on
    x86_64, and so do the drivers. New drivers are not added to the kernel.
 
+<div class="phmk" role="img" aria-label="PHMK diagram: user-space services and drivers, the PMC main kernel and kernel modules">
+<div class="phmk-zone"><p class="phmk-tag"><b>Microkernel-style part</b>user space · separate processes</p>
+<div class="phmk-row"><div class="phmk-box"><b>File system</b><span>PlumFS · fsd</span></div><div class="phmk-box"><b>Network</b><span>netstack · IP · DHCP</span></div><div class="phmk-box"><b>Drivers</b><span>rights from driver.plconf</span></div><div class="phmk-box"><b>Graphics</b><span>Pireon · compositor</span></div></div></div>
+<div class="phmk-door"><span>⇅</span><b>System calls and IPC channels</b><span>⇅</span></div>
+<div class="phmk-zone kernel"><p class="phmk-tag"><b>Main kernel</b>kernel space</p>
+<div class="phmk-main"><div class="phmk-box core"><b>PMC</b><span>What the system cannot work or stay isolated without.</span><div class="phmk-items"><i>scheduler</i><i>memory</i><i>IPC</i><i>rights</i><i>interrupts</i><i>syscalls</i></div></div><div class="phmk-box mod"><b>Kernel modules</b><span>.plkmod: optional code at kernel speed, trusted like the kernel.</span></div></div></div>
+</div>
+
 The main architecture is x86_64 (with several processor cores). For aarch64 the same code builds into one image for
 different hardware, and the board is detected from the device tree at start-up: <span class="st pt">Partly implemented</span>
 

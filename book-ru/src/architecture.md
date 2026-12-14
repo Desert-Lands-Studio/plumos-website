@@ -28,6 +28,14 @@ PHMK (PlumOS Hybrid Modular Kernel) это модульное монолитно
 3. **Служба в пользовательском пространстве**: так сделано по умолчанию для нового кода. Файловая система и сетевой
    стек на x86_64 работают службами, драйверы тоже. Новые драйверы в ядро не добавляются.
 
+<div class="phmk" role="img" aria-label="Схема PHMK: службы и драйверы в пользовательском пространстве, главное ядро PMC и модули ядра">
+<div class="phmk-zone"><p class="phmk-tag"><b>Микроядерная часть</b>пользовательское пространство · отдельные процессы</p>
+<div class="phmk-row"><div class="phmk-box"><b>Файловая система</b><span>PlumFS · fsd</span></div><div class="phmk-box"><b>Сеть</b><span>netstack · IP · DHCP</span></div><div class="phmk-box"><b>Драйверы</b><span>права из driver.plconf</span></div><div class="phmk-box"><b>Графика</b><span>Pireon · композитор</span></div></div></div>
+<div class="phmk-door"><span>⇅</span><b>Системные вызовы и каналы IPC</b><span>⇅</span></div>
+<div class="phmk-zone kernel"><p class="phmk-tag"><b>Главное ядро</b>пространство ядра</p>
+<div class="phmk-main"><div class="phmk-box core"><b>PMC</b><span>То, без чего система не работает и не остаётся изолированной.</span><div class="phmk-items"><i>планировщик</i><i>память</i><i>IPC</i><i>права</i><i>прерывания</i><i>вызовы</i></div></div><div class="phmk-box mod"><b>Модули ядра</b><span>.plkmod: необязательный код со скоростью ядра, доверие как ядру.</span></div></div></div>
+</div>
+
 Основная архитектура x86_64 (с несколькими ядрами процессора). Для aarch64 тот же код собирается в один образ на разное
 оборудование, плату определяет по описанию устройств (device tree) при запуске: <span class="st pt">Частично реализовано</span>
 

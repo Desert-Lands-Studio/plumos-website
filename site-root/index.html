@@ -99,6 +99,31 @@ h1{margin:0;max-width:16em;font-size:clamp(28px,4.4vw,40px);line-height:1.15;let
 .ok{background:#1E3A28;color:#8FE0A8}.no{background:#3A2A12;color:#F0C27A}
 footer a:hover{color:#F5F5F5}footer a{text-decoration:underline;text-underline-offset:2px}footer{color:#A8A8A8;font-size:12px;border-top:1px solid var(--line);padding-top:var(--s4);display:flex;flex-direction:column;align-items:center;gap:var(--s1);text-align:center}
 @media(max-width:900px){header>nav.caps{flex-wrap:wrap}.caps{position:relative}.dd{position:static}.dd-menu{left:0;right:0;transform:none;min-width:0}header{grid-template-columns:1fr auto}header>.caps:nth-child(2){grid-column:1/-1;grid-row:2}.logo,header>.caps:last-child{grid-row:1}main{gap:var(--s12)}}
+/* PHMK diagram: main kernel (PMC) and the microkernel-style part outside it */
+.phmk{width:100%;max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:8px;margin:24px 0;text-align:left;font-size:13px}
+.phmk *{box-sizing:border-box}
+.phmk-zone{border:1px solid #2a2a2a;border-radius:6px;padding:12px 16px 16px;background:#0f0f0f}
+.phmk-zone.kernel{border-color:#660066;background:#140814}
+.phmk-tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a}
+.phmk-tag b{font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;color:#e6e6e6}
+.phmk-zone.kernel .phmk-tag b{color:#D58BD5}
+.phmk-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.phmk-box{background:#161616;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:4px;min-height:64px}
+.phmk-box b{font-size:13px;font-weight:600;color:#e6e6e6}
+.phmk-box span{font-size:12px;color:#8a8a8a;line-height:1.4}
+.phmk-box.core{background:#660066}
+.phmk-box.core b{color:#fff}
+.phmk-box.core span{color:#e7c9e7}
+.phmk-box.mod{background:transparent;border:1px dashed #660066}
+.phmk-main{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.phmk-main .phmk-box.core{min-height:96px}
+.phmk-main .phmk-items{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.phmk-main .phmk-items i{font-style:normal;background:#8a1a8a;color:#fff;border-radius:999px;padding:2px 8px;font-size:11px}
+.phmk-cap{margin:32px 0 0;text-align:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a}
+.phmk-door{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 0;font-size:12px;color:#8a8a8a}
+.phmk-door:before,.phmk-door:after{content:"";height:1px;flex:1;background:repeating-linear-gradient(90deg,#444 0 4px,transparent 4px 8px)}
+.phmk-door b{color:#D58BD5;font-weight:600;font-size:14px}
+@media(max-width:640px){.phmk-main{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -180,6 +205,14 @@ Welcome to PlumOS
 <div class="door"><span lang="ru">системные вызовы и каналы IPC: единственная дверь в ядро</span><span lang="en">system calls and IPC channels: the only door into the kernel</span></div>
 <div class="layer core"><div><b><span lang="ru">PHMK: гибридное ядро</span><span lang="en">PHMK: hybrid kernel</span></b></div><div class="items"><span><span lang="ru">Планировщик</span><span lang="en">Scheduling</span></span><span><span lang="ru">Память</span><span lang="en">Memory</span></span><span>IPC</span><span><span lang="ru">Права</span><span lang="en">Security</span></span><span><span lang="ru">Системные вызовы</span><span lang="en">Syscalls</span></span></div></div>
 <div class="layer "><div><b><span lang="ru">Абстракция оборудования</span><span lang="en">Hardware abstraction</span></b></div><div class="items"><span>x86_64</span><span>aarch64</span><span><span lang="ru">Прерывания</span><span lang="en">Interrupts</span></span><span><span lang="ru">Устройства</span><span lang="en">Devices</span></span></div></div>
+</div>
+<p class="phmk-cap"><span lang="ru">PHMK изнутри: главное ядро и микроядерная часть</span><span lang="en">Inside PHMK: the main kernel and the microkernel-style part</span></p>
+<div class="phmk" role="img" aria-label="Схема PHMK: службы и драйверы в пользовательском пространстве, главное ядро PMC и модули ядра">
+<div class="phmk-zone"><p class="phmk-tag"><b><span lang="ru">Микроядерная часть</span><span lang="en">Microkernel-style part</span></b><span lang="ru">пользовательское пространство · отдельные процессы</span><span lang="en">user space · separate processes</span></p>
+<div class="phmk-row"><div class="phmk-box"><b><span lang="ru">Файловая система</span><span lang="en">File system</span></b><span>PlumFS · fsd</span></div><div class="phmk-box"><b><span lang="ru">Сеть</span><span lang="en">Network</span></b><span>netstack · IP · DHCP</span></div><div class="phmk-box"><b><span lang="ru">Драйверы</span><span lang="en">Drivers</span></b><span><span lang="ru">права из driver.plconf</span><span lang="en">rights from driver.plconf</span></span></div><div class="phmk-box"><b><span lang="ru">Графика</span><span lang="en">Graphics</span></b><span>Pireon · <span lang="ru">композитор</span><span lang="en">compositor</span></span></div></div></div>
+<div class="phmk-door"><span>⇅</span><b><span lang="ru">Системные вызовы и каналы IPC</span><span lang="en">System calls and IPC channels</span></b><span>⇅</span></div>
+<div class="phmk-zone kernel"><p class="phmk-tag"><b><span lang="ru">Главное ядро</span><span lang="en">Main kernel</span></b><span lang="ru">пространство ядра</span><span lang="en">kernel space</span></p>
+<div class="phmk-main"><div class="phmk-box core"><b><span lang="ru">PMC</span><span lang="en">PMC</span></b><span><span lang="ru">То, без чего система не работает и не остаётся изолированной.</span><span lang="en">What the system cannot work or stay isolated without.</span></span><div class="phmk-items"><i><span lang="ru">планировщик</span><span lang="en">scheduler</span></i><i><span lang="ru">память</span><span lang="en">memory</span></i><i>IPC</i><i><span lang="ru">права</span><span lang="en">rights</span></i><i><span lang="ru">прерывания</span><span lang="en">interrupts</span></i><i><span lang="ru">вызовы</span><span lang="en">syscalls</span></i></div></div><div class="phmk-box mod"><b><span lang="ru">Модули ядра</span><span lang="en">Kernel modules</span></b><span><span lang="ru">.plkmod: необязательный код со скоростью ядра, доверие как ядру.</span><span lang="en">.plkmod: optional code at kernel speed, trusted like the kernel.</span></span></div></div></div>
 </div>
 <div class="tiles">
 <div class="tile"><b><span lang="ru">Гибридное ядро</span><span lang="en">Hybrid kernel</span></b><div><span lang="ru">Это не чистое микроядро: всё, что можно, вынесено в службы и драйверы вне ядра.</span><span lang="en">Not a pure microkernel: everything that can be moved out is in services and drivers outside the kernel.</span></div></div>

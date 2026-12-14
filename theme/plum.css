@@ -179,3 +179,28 @@ blockquote { border-radius: var(--plum-radius); border-inline-start: 4px solid v
 .content .st-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .content .st-legend .st { margin: 0; }
 .content h2 .st { font-size: 1.2rem; margin-inline-start: 12px; }
+
+/* PHMK diagram: main kernel (PMC) and the microkernel-style part outside it */
+.phmk{display:flex;flex-direction:column;gap:8px;margin:24px 0;text-align:left;font-size:13px}
+.phmk *{box-sizing:border-box}
+.phmk-zone{border:1px solid #2a2a2a;border-radius:6px;padding:12px 16px 16px;background:#0f0f0f}
+.phmk-zone.kernel{border-color:#660066;background:#140814}
+.phmk-tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a}
+.phmk-tag b{font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;color:#e6e6e6}
+.phmk-zone.kernel .phmk-tag b{color:#D58BD5}
+.phmk-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.phmk-box{background:#161616;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:4px;min-height:64px}
+.phmk-box b{font-size:13px;font-weight:600;color:#e6e6e6}
+.phmk-box span{font-size:12px;color:#8a8a8a;line-height:1.4}
+.phmk-box.core{background:#660066}
+.phmk-box.core b{color:#fff}
+.phmk-box.core span{color:#e7c9e7}
+.phmk-box.mod{background:transparent;border:1px dashed #660066}
+.phmk-main{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.phmk-main .phmk-box.core{min-height:96px}
+.phmk-main .phmk-items{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.phmk-main .phmk-items i{font-style:normal;background:#8a1a8a;color:#fff;border-radius:999px;padding:2px 8px;font-size:11px}
+.phmk-door{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 0;font-size:12px;color:#8a8a8a}
+.phmk-door:before,.phmk-door:after{content:"";height:1px;flex:1;background:repeating-linear-gradient(90deg,#444 0 4px,transparent 4px 8px)}
+.phmk-door b{color:#D58BD5;font-weight:600;font-size:14px}
+@media(max-width:640px){.phmk-main{grid-template-columns:1fr}}
