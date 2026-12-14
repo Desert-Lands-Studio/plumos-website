@@ -210,6 +210,8 @@ table th { text-align: start; }
 .nav-wide-wrapper { display: none !important; }
 .nav-wrapper { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; margin-block-start: 48px; }
 .nav-wrapper > div { display: none; }
+.nav-wrapper { box-sizing: border-box; width: 100%; max-width: calc(var(--content-max-width) + 48px); margin-inline: auto; padding-inline: 24px; }
+@media (max-width: 640px) { .nav-wrapper { padding-inline: 16px; } }
 .mobile-nav-chapters { float: none !important; right: auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 32px; height: 24px; font-size: 1.3rem; border-radius: 999px; background: var(--sidebar-bg); }
 .mobile-nav-chapters:hover { background: var(--theme-hover); text-decoration: none; }
 .mobile-nav-chapters.next { margin-inline-start: auto; }
