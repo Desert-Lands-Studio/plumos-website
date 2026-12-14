@@ -4,7 +4,8 @@ language = "ru"
 src = "src"
 
 [output.html]
-default-theme = "light"
-preferred-dark-theme = "navy"
+default-theme = "coal"
+preferred-dark-theme = "coal"
+additional-css = ["css/plum.css"]
 git-repository-url = "https://github.com/Desert-Lands-Studio/website"
 site-url = "/website/ru/"

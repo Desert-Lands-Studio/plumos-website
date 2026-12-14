@@ -1,0 +1,108 @@
+/* PlumOS site theme for mdBook. Source of truth: theme/plum.css; scripts/sync-theme.sh copies it into each book.
+   Palette and rules follow Frame-UI (plumdocs/design): dark grey surfaces, plum accent, no shadows, capsules for controls. */
+
+@font-face { font-family: "Rubik"; src: url("../fonts/Rubik.ttf") format("truetype"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono.ttf") format("truetype"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  --mono-font: "JetBrains Mono", Consolas, "Courier New", monospace;
+  --code-font-size: 0.875em;
+  --plum-radius: 6px;
+}
+
+html { font-family: "Rubik", system-ui, sans-serif; }
+body { font-size: 1.6rem; line-height: 1.65; }
+
+/* dark theme: coal, and the other dark presets map to the same colours */
+.coal, .navy, .ayu {
+  --bg: #0A0A0A;
+  --fg: #E6E6E6;
+  --sidebar-bg: #161616;
+  --sidebar-fg: #C8C8C8;
+  --sidebar-non-existant: #6A6A6A;
+  --sidebar-active: #D58BD5;
+  --sidebar-spacer: #2E2E2E;
+  --scrollbar: #3D3D3D;
+  --icons: #A8A8A8;
+  --icons-hover: #F5F5F5;
+  --links: #D58BD5;
+  --inline-code-color: #F0C8F0;
+  --theme-popup-bg: #161616;
+  --theme-popup-border: #2E2E2E;
+  --theme-hover: #2E2E2E;
+  --quote-bg: #161616;
+  --quote-border: #660066;
+  --warning-border: #E6A23C;
+  --table-border-color: #2E2E2E;
+  --table-header-bg: #161616;
+  --table-alternate-bg: #101010;
+  --searchbar-border-color: #3D3D3D;
+  --searchbar-bg: #161616;
+  --searchbar-fg: #F5F5F5;
+  --searchbar-shadow-color: transparent;
+  --searchresults-header-fg: #A8A8A8;
+  --searchresults-border-color: #2E2E2E;
+  --searchresults-li-bg: #161616;
+  --search-mark-bg: #660066;
+}
+
+/* light theme */
+.light, .rust {
+  --bg: #FFFFFF;
+  --fg: #1E1E1E;
+  --sidebar-bg: #F3F3F3;
+  --sidebar-fg: #3A3A3A;
+  --sidebar-non-existant: #8A8A8A;
+  --sidebar-active: #660066;
+  --sidebar-spacer: #DDDDDD;
+  --scrollbar: #B5B5B5;
+  --icons: #6A6A6A;
+  --icons-hover: #1E1E1E;
+  --links: #660066;
+  --inline-code-color: #50175B;
+  --theme-popup-bg: #FFFFFF;
+  --theme-popup-border: #DDDDDD;
+  --theme-hover: #EAEAEA;
+  --quote-bg: #F6F0F6;
+  --quote-border: #660066;
+  --warning-border: #B7791F;
+  --table-border-color: #DDDDDD;
+  --table-header-bg: #F3F3F3;
+  --table-alternate-bg: #FAFAFA;
+  --searchbar-border-color: #B5B5B5;
+  --searchbar-bg: #FFFFFF;
+  --searchbar-fg: #1E1E1E;
+  --searchbar-shadow-color: transparent;
+  --searchresults-header-fg: #6A6A6A;
+  --searchresults-border-color: #DDDDDD;
+  --searchresults-li-bg: #F3F3F3;
+  --search-mark-bg: #E6C6E6;
+}
+
+/* no shadows anywhere, layers differ by fill and a 1px line */
+*, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
+h1 { font-size: 3.6rem; line-height: 1.15; }
+h2 { font-size: 2.6rem; margin-top: 2.2em; }
+.content a:focus-visible, .sidebar a:focus-visible, button:focus-visible { outline: 2px solid var(--links); outline-offset: 2px; }
+
+/* code and tables */
+pre { border-radius: var(--plum-radius); }
+pre > code, .content pre code { padding: 1.4rem 1.6rem; }
+:not(pre) > code { border-radius: 4px; padding: 0.1em 0.4em; }
+table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--table-border-color); border-radius: var(--plum-radius); overflow: hidden; width: 100%; }
+table th, table td { padding: 0.9rem 1.4rem; border: 0; border-top: 1px solid var(--table-border-color); }
+table thead th { border-top: 0; font-weight: 500; color: var(--sidebar-fg); }
+blockquote { border-radius: var(--plum-radius); border-inline-start: 4px solid var(--quote-border); margin: 1.6rem 0; padding: 1rem 1.6rem; }
+
+/* sidebar: current page as a capsule */
+.sidebar { font-size: 1.5rem; }
+.chapter li a { border-radius: 999px; padding: 0.35rem 1.2rem; display: inline-block; }
+.chapter li a:hover { background: var(--theme-hover); text-decoration: none; }
+.chapter li a.active { background: #660066; color: #fff; }
+.menu-bar { border-bottom: 1px solid var(--sidebar-spacer); }
+.menu-title { font-weight: 600; }
+.nav-chapters { border-radius: 999px; }
+#searchbar { border-radius: 999px; padding-inline: 1.6rem; }
+.theme-popup { border-radius: var(--plum-radius); }
