@@ -18,7 +18,7 @@ Goal of version 0.1: the console `server` profile on x86_64.
 | Store | Experimental | internal development, not public |
 | Pireon | Experimental | surfaces and a compositor exist, no synchronisation with the graphics card |
 | Desktop | Experimental | install, login, terminal, files, browser in QEMU; the ISO of this profile boots to the desktop (compositor, window manager, dock; checked 2026-12-14) |
-| Security | Partly implemented | signatures, rights, sandbox, rollback protection; no disk encryption, IOMMU or audit |
+| Security | Partly implemented | signatures, rights, sandbox, rollback protection; experimental IOMMU support on x86_64, no disk encryption or independent audit yet |
 
 Statuses: "Implemented" works, "Partly implemented" works only in some places, "Experimental" works but may change
 and carries no promises, "Planned" has not started. The table reflects 14 December 2026.

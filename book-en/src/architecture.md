@@ -25,8 +25,8 @@ microkernel. Each part of the system has three possible places:
 1. **In the kernel**: the scheduler and threads, memory, IPC and channels, rights, interrupts and the timer, the system
    call entry. This is what the system cannot work or stay isolated without.
 2. **A kernel module** (`.plkmod`): optional code that runs at kernel speed. It is trusted like the kernel.
-3. **A service in user space**: the default for new code. The file system and the network stack run as services on
-   x86_64, and so do the drivers. New drivers are not added to the kernel.
+3. **A service in user space**: the default for new code. On x86_64, the network stack and some drivers run as services.
+   PlumFS can also run as a separate service in an experimental mode.
 
 <div class="phmk" role="img" aria-label="PHMK diagram: user-space services and drivers, the PMC main kernel and kernel modules">
 <div class="phmk-zone"><p class="phmk-tag"><b>Microkernel-style part</b>user space · separate processes</p>
@@ -42,14 +42,16 @@ different hardware, and the board is detected from the device tree at start-up: 
 ## Services and drivers <span class="st pt">Partly implemented</span>
 
 Services are managed by `supervised`: it starts them and restarts them after a failure. Drivers are matched by `devd`.
-Every driver is a separate process, and it gets rights to the hardware (PCI, device memory, interrupts) from its own
-`driver.plconf`. A driver failure stops its process, not the kernel. The driver interface (driver ABI) is at
+Each user-space driver runs in a separate process and gets rights to the hardware (PCI, device memory, interrupts) from its own
+`driver.plconf`. Process isolation helps contain driver failures. The driver interface (driver ABI) is at
 version 1.2.
 
 There are drivers for network, keyboard and mouse, USB and sound. Some of the small services are still stubs, and
 they are marked in the status table.
 
-A limit to know about: there is no IOMMU yet, so a driver that can start DMA can technically write to any memory.
+Process isolation alone does not restrict direct memory access (DMA) by devices.
+The x86_64 kernel has experimental IOMMU support. Protection depends on the hardware,
+boot settings and whether the device is assigned to an isolated domain.
 
 ## PlumFS and the directory layout <span class="st ok">Implemented in QEMU</span>
 
@@ -80,7 +82,7 @@ may be out of date.
   only if the program declares it in its manifest and it is allowed. Child processes inherit the limits. Starting a program is allowed only from trusted directories.
 - Boot: a signed manifest, protection against rolling back to an old version, A/B slots and Recovery.
 
-What is missing: disk encryption, an IOMMU, an independent audit. More on the [Security](security.md) page.
+Disk encryption and an independent audit are still pending. More on the [Security](security.md) page.
 
 ## Boot <span class="st pt">Partly implemented</span>
 

@@ -4,7 +4,7 @@ Statuses: Implemented, Partially implemented, Planned, Not implemented.
 
 | Area | Issue | Status |
 |---|---|---|
-| Hardware | the system has not been verified on physical hardware | Planned |
+| Hardware | the `server` profile still needs full testing on physical x86_64 PCs | Planned |
 | Disk | the volume is not encrypted: it can be read from install media | Planned |
 | Recovery | the installer does not create a recovery key; there is no owner confirmation from a phone | Planned |
 | Updates | updating from the repository is unverified: the repository has to be republished with the new key | Planned |

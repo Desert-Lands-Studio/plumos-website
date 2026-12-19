@@ -121,7 +121,23 @@ try {
     var how = ev.submitter ? ev.submitter.value : "mail";
     var enc = encodeURIComponent;
     if (how === "copy") {
-      navigator.clipboard.writeText(subject + "\n\n" + body).then(function () { note.textContent = f.getAttribute("data-copied"); });
+      var draft = subject + "\n\n" + body;
+      note.textContent = "";
+      Promise.resolve().then(function () {
+        return navigator.clipboard.writeText(draft);
+      }).then(function () {
+        note.textContent = f.getAttribute("data-copied");
+      }).catch(function () {
+        var label = document.documentElement.lang === "ru" ? "Скопируйте текст вручную" : "Copy the text manually";
+        note.textContent = label;
+        var field = document.createElement("textarea");
+        field.readOnly = true;
+        field.setAttribute("aria-label", label);
+        field.value = draft;
+        note.appendChild(field);
+        field.focus();
+        field.select();
+      });
     } else if (how === "gmail") {
       window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(to) + "&su=" + enc(subject) + "&body=" + enc(body), "_blank", "noopener");
     } else {
@@ -161,9 +177,9 @@ try {
       a.title = l[2];
       a.href = target(parts, code) + location.search + location.hash;
       a.addEventListener("click", function (ev) {
-        if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button !== 0) { return; }
+        if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || ev.button !== 0) { return; }
         ev.preventDefault();
-        var fallback = parts.base + code + "/";
+        var fallback = a.href;
         swap(a.href, parts, code, true).catch(function () {
           try { localStorage.setItem("plum-lang", code); } catch (e) {}
           location.href = fallback;
